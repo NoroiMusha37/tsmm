@@ -1,1 +1,128 @@
 \section{Постановка моделі}
+\label{sec:model}
+
+\subsection{Фазові змінні, масштабні константи та припущення}
+
+Розглядаємо замкнену економіку з одним продуктом. Випуск $Y$ (потік за рік), капітал $K$, зайнятість $L$, робоча сила
+$N$, реальна заробітна плата $w$, продуктивність праці $a$ і борг фірм $D$ пов'язані такими припущеннями
+\cite{Goodwin1967,Keen1995,GrasselliCostaLima2012}:
+\begin{enumerate}
+  \item технологія Леонтьєва зі сталим капіталомістким коефіцієнтом: $Y = K/\nu$;
+  \item повна зайнятість капіталу, тож $L = Y/a$;
+  \item продуктивність і робоча сила ростуть з постійними темпами: $\dot a = \alpha a$, $\dot N = \beta N$;
+  \item реальна заробітна плата змінюється за кривою Філліпса: $\dot w/w = \Phi(\lambda)$, де $\lambda = L/N$;
+  \item чистий прибуток фірм $\Pi = Y - wL - rD$, де $r$~--- реальна відсоткова ставка;
+  \item фірми інвестують частку випуску $I = \kappa(\pi)Y$, що залежить від частки прибутку $\pi = \Pi/Y$, а капітал
+        зношується з темпом $\delta$: $\dot K = I - \delta K$;
+  \item інвестиції понад прибуток фінансуються боргом: $\dot D = I - \Pi$.
+\end{enumerate}
+
+Фазовими змінними є частка оплати праці $\omega = wL/Y = w/a$, рівень зайнятості $\lambda = L/N$ і боргове
+навантаження $d = D/Y$. Масштабними константами є темпи $\alpha$, $\beta$, $\delta$, $r$ (рік$^{-1}$) і
+капіталомісткість $\nu$ (рік). Одиниці всіх величин наведено в табл.~\ref{tab:units}.
+
+\begin{table}[ht]
+  \centering
+  \caption{Змінні та параметри моделі}
+  \label{tab:units}
+  \begin{tabular}{lll}
+    \hline
+    Позначення & Зміст & Одиниці \\
+    \hline
+    $t$ & час & рік \\
+    $\omega$ & частка оплати праці у випуску & безрозмірна \\
+    $\lambda$ & рівень зайнятості, $0 < \lambda < 1$ & безрозмірна \\
+    $d$ & відношення боргу фірм до річного випуску & рік \\
+    $\pi$ & частка чистого прибутку у випуску & безрозмірна \\
+    $\alpha$, $\beta$ & темпи зростання продуктивності та робочої сили & рік$^{-1}$ \\
+    $\delta$ & норма амортизації & рік$^{-1}$ \\
+    $r$ & реальна відсоткова ставка & рік$^{-1}$ \\
+    $\nu$ & відношення капіталу до випуску & рік \\
+    $\varphi_0$, $\varphi_1$ & параметри кривої Філліпса & рік$^{-1}$ \\
+    $\kappa_0$, $\kappa_1$, $\kappa_2$ & параметри функції інвестицій & безрозмірні \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Борг $d$ має розмірність часу, бо $D$~--- запас, а $Y$~--- потік за рік: $d = 2$ означає, що борг дорівнює двом
+річним випускам.
+
+\subsection{Рівняння Ґудвіна і Кіна}
+
+Логарифмічне диференціювання означень фазових змінних дає
+\[
+  \frac{\dot\omega}{\omega} = \frac{\dot w}{w} - \frac{\dot a}{a}, \qquad
+  \frac{\dot\lambda}{\lambda} = g_Y - \alpha - \beta, \qquad
+  \dot d = \frac{\dot D}{Y} - d\,g_Y,
+\]
+де $g_Y = \dot Y/Y = \dot K/K = \kappa(\pi)/\nu - \delta$~--- темп зростання випуску. Підставивши припущення 3--7,
+отримуємо модель Кіна \cite{Keen1995,GrasselliCostaLima2012}:
+\begin{equation}
+  \label{eq:keen}
+  \begin{aligned}
+    \dot\omega  &= \omega\,[\Phi(\lambda) - \alpha], \\
+    \dot\lambda &= \lambda\,\Bigl[\frac{\kappa(\pi)}{\nu} - \alpha - \beta - \delta\Bigr], \\
+    \dot d      &= \kappa(\pi)\Bigl(1 - \frac{d}{\nu}\Bigr) - \pi + \delta d,
+  \end{aligned}
+  \qquad \pi = 1 - \omega - r d.
+\end{equation}
+Останнє рівняння читається так: борг росте на різницю між інвестиціями і прибутком ($\kappa - \pi$), а відношення
+боргу до випуску зменшується зі зростанням випуску ($-d\,g_Y$). Модель Ґудвіна \cite{Goodwin1967} є частинним випадком,
+коли фірми інвестують рівно свій прибуток ($I = \Pi$, $D \equiv 0$):
+\begin{equation}
+  \label{eq:goodwin}
+  \dot\omega = \omega\,[\Phi(\lambda) - \alpha], \qquad
+  \dot\lambda = \lambda\,\Bigl[\frac{1 - \omega}{\nu} - \alpha - \beta - \delta\Bigr].
+\end{equation}
+Повне виведення наведено в додатку; його перевірено символьно (SymPy) у тестах репозиторію.
+
+\subsection{Функціональні форми та базові параметри}
+
+Як у \cite{GrasselliCostaLima2012}, беремо
+\[
+  \Phi(\lambda) = \frac{\varphi_1}{(1 - \lambda)^2} - \varphi_0, \qquad
+  \kappa(\pi) = \kappa_0 + \kappa_1 e^{\kappa_2 \pi}.
+\]
+Параметри кривої Філліпса задано умовами $\Phi(0) = -0{,}04$ і $\Phi(0{,}96) = 0$, звідки
+$\varphi_0 = 0{,}04/(1 - 0{,}04^2) = \knPhiZero$ і $\varphi_1 = 0{,}04^3/(1 - 0{,}04^2) = \knPhiOne$. Решта базових
+значень: $\alpha = \knAlpha$, $\beta = \knBeta$, $\delta = \knDelta$, $\nu = \knNu$, $r = \knR$,
+$\kappa_0 = \knKappaZero$, $\kappa_1 = e^{-5} \approx \knKappaOne$, $\kappa_2 = \knKappaTwo$.
+
+\subsection{Знерозмірення}
+
+Час вимірюємо в періодах обороту капіталу, $\tau = t/\nu$, а борг~--- відносно капіталу, $x = d/\nu = D/K$. Тоді
+система~\eqref{eq:keen} набуває вигляду
+\begin{equation}
+  \label{eq:dimensionless}
+  \begin{aligned}
+    \omega' &= \omega\,\Bigl[\frac{\bar\varphi_1}{(1 - \lambda)^2} - \bar c\Bigr], \\
+    \lambda' &= \lambda\,[\kappa(\pi) - \bar\gamma], \\
+    x' &= x\,[\bar r + \bar\delta - \kappa(\pi)] + \kappa(\pi) - (1 - \omega),
+  \end{aligned}
+  \qquad \pi = 1 - \omega - \bar r x,
+\end{equation}
+де штрих позначає похідну за $\tau$, а числа подібності
+\[
+  \bar\varphi_1 = \nu\varphi_1, \quad
+  \bar c = \nu(\varphi_0 + \alpha), \quad
+  \bar\gamma = \nu(\alpha + \beta + \delta), \quad
+  \bar r = \nu r, \quad
+  \bar\delta = \nu\delta
+\]
+разом із $\kappa_0$, $\kappa_1$, $\kappa_2$ утворюють вісім незалежних безрозмірних параметрів замість десяти
+розмірних. Скорочення можливе тому, що $\alpha$ і $\varphi_0$ входять у систему лише через суму $\varphi_0 + \alpha$, а
+$\beta$~--- лише через $\alpha + \beta + \delta$.
+
+Економічний зміст чисел подібності:
+\begin{itemize}
+  \item $\bar\gamma = \knGammaBar$~--- частка випуску, яку треба інвестувати, щоб зайнятість не змінювалась
+        ($\lambda' = 0 \Leftrightarrow \kappa = \bar\gamma$);
+  \item $\bar r = \knRBar$~--- відсотки, сплачені за період обороту капіталу на борг, рівний капіталу;
+  \item $\bar\delta = \knDeltaBar$~--- частка капіталу, що зношується за період обороту;
+  \item $\bar c = \knCBar$ і $\bar\varphi_1 = \knPhiOneBar$~--- відставання зарплат від продуктивності за низької
+        зайнятості та сила зростання зарплат біля повної зайнятості за період обороту;
+  \item $\kappa_0$, $\kappa_1$, $\kappa_2$~--- форма функції інвестицій; $\kappa_2$ задає чутливість інвестицій до
+        прибутковості.
+\end{itemize}
+Збіг траєкторій систем~\eqref{eq:keen} і~\eqref{eq:dimensionless} після перерахунку $t = \nu\tau$, $d = \nu x$
+перевірено чисельно в тестах репозиторію.

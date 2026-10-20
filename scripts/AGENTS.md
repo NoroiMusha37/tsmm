@@ -6,7 +6,7 @@ One script per figure or table; `run_all.py` at the root runs every `scripts/*.p
 
 ## Ownership
 
-Empty so far.
+- `tab01_parameters.py` — base parameters and similarity numbers as `\kn...` macros
 
 ## Local Contracts
 

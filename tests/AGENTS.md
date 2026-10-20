@@ -7,6 +7,9 @@ pytest suite: reference values, invariants, solver accuracy, control checks.
 ## Ownership
 
 - `test_params.py` — base parameter values, Phillips-curve anchors, `KeenParams` validation
+- `test_derivation.py` — SymPy derivation of Goodwin/Keen from the model identities and of the dimensionless form
+- `test_model.py` — similarity numbers, overflow cap, array support, original vs dimensionless trajectories
+- `test_results.py` — LaTeX number formatting and macro fragments
 
 ## Local Contracts
 

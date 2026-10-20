@@ -1,1 +1,25 @@
-\section{Додатки}
+\section{Виведення рівнянь моделі}
+\label{app:derivation}
+
+\paragraph{Частка оплати праці.} З $\omega = wL/Y = w/a$ маємо
+$\dot\omega/\omega = \dot w/w - \dot a/a = \Phi(\lambda) - \alpha$.
+
+\paragraph{Рівень зайнятості.} З $\lambda = L/N = Y/(aN)$ маємо
+$\dot\lambda/\lambda = \dot Y/Y - \dot a/a - \dot N/N = g_Y - \alpha - \beta$. Оскільки $Y = K/\nu$ і
+$\dot K = \kappa(\pi)Y - \delta K$, то $g_Y = \dot K/K = \kappa(\pi)/\nu - \delta$, звідки
+$\dot\lambda/\lambda = \kappa(\pi)/\nu - \alpha - \beta - \delta$.
+
+\paragraph{Боргове навантаження.} З $d = D/Y$ маємо $\dot d = \dot D/Y - d\,g_Y$. Підставивши
+$\dot D = \kappa(\pi)Y - \Pi$ і $\Pi/Y = \pi$, отримуємо
+\[
+  \dot d = \kappa(\pi) - \pi - d\Bigl(\frac{\kappa(\pi)}{\nu} - \delta\Bigr)
+         = \kappa(\pi)\Bigl(1 - \frac{d}{\nu}\Bigr) - \pi + \delta d.
+\]
+Оскільки $\pi = 1 - \omega - rd$, це рівняння можна записати також як
+$\dot d = d\,[r - \kappa(\pi)/\nu + \delta] + \kappa(\pi) - (1 - \omega)$.
+
+\paragraph{Модель Ґудвіна.} Якщо $I = \Pi$ і $D \equiv 0$, то $\pi = 1 - \omega$, $\kappa(\pi) = 1 - \omega$ і
+$g_Y = (1 - \omega)/\nu - \delta$, що дає систему~\eqref{eq:goodwin}.
+
+\paragraph{Знерозмірення.} Нехай $t = \nu\tau$, $d = \nu x$. Тоді $\omega' = \nu\dot\omega$, $\lambda' = \nu\dot\lambda$ і
+$x' = (\nu/\nu)\,\dot d = \dot d$. Підстановка в~\eqref{eq:keen} з $rd = \bar r x$ дає~\eqref{eq:dimensionless}.

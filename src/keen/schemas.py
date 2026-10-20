@@ -23,3 +23,29 @@ class KeenParams(BaseModel):
 
     def replace(self, **changes: float) -> Self:
         return self.model_validate(self.model_dump() | changes)
+
+
+class DimensionlessParams(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    phi1_bar: float = Field(gt=0)
+    c_bar: float
+    gamma_bar: float
+    r_bar: float
+    delta_bar: float
+    kappa0: float
+    kappa1: float = Field(gt=0)
+    kappa2: float = Field(gt=0)
+
+    @classmethod
+    def from_params(cls, p: KeenParams) -> Self:
+        return cls(
+            phi1_bar=p.nu * p.phi1,
+            c_bar=p.nu * (p.phi0 + p.alpha),
+            gamma_bar=p.nu * p.gamma,
+            r_bar=p.nu * p.r,
+            delta_bar=p.nu * p.delta,
+            kappa0=p.kappa0,
+            kappa1=p.kappa1,
+            kappa2=p.kappa2,
+        )
