@@ -1,0 +1,25 @@
+# tests/
+
+## Purpose
+
+pytest suite: reference values, invariants, solver accuracy, control checks.
+
+## Ownership
+
+- `test_params.py` — base parameter values, Phillips-curve anchors, `KeenParams` validation
+
+## Local Contracts
+
+- `uv run pytest -q` runs fast tests only (`-m 'not slow'` in `pyproject.toml`) and must stay under 5 minutes
+- Long tests are marked `@pytest.mark.slow` and run with `uv run pytest -q -m slow`
+- Tolerances for reference values come from the plan's acceptance table; state them explicitly in each assert
+
+## Work Guidance
+
+## Verification
+
+- `uv run pytest -q`
+
+## Child DOX Index
+
+None.

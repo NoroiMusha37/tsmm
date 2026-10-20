@@ -1,0 +1,49 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{polyglossia}
+\setdefaultlanguage{ukrainian}
+\setotherlanguage{english}
+\setmainfont{CMU Serif}
+\setsansfont{CMU Sans Serif}
+\setmonofont{CMU Typewriter Text}
+\newfontfamily\cyrillicfont{CMU Serif}
+\newfontfamily\cyrillicfontsf{CMU Sans Serif}
+\newfontfamily\cyrillicfonttt{CMU Typewriter Text}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{refs.bib}
+\usepackage{hyperref}
+
+\graphicspath{{figures/}{../figures/}}
+\InputIfFileExists{results/numbers.tex}{}{\InputIfFileExists{../results/numbers.tex}{}{}}
+
+\newtheorem{theorem}{Теорема}
+\newtheorem{lemma}{Лема}
+\newtheorem{proposition}{Твердження}
+\theoremstyle{definition}
+\newtheorem{definition}{Означення}
+\theoremstyle{remark}
+\newtheorem{remark}{Зауваження}
+
+\title{Модель боргової кризи Кіна: аналіз, моделювання та керування}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\input{sections/00_abstract}
+\input{sections/01_intro}
+\input{sections/02_model}
+\input{sections/03_wellposedness}
+\input{sections/04_qualitative}
+\input{sections/05_numerics}
+\input{sections/06_control}
+\input{sections/07_conclusions}
+\printbibliography
+\appendix
+\input{sections/appendix}
+
+\end{document}

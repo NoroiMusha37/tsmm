@@ -1,0 +1,26 @@
+# report/
+
+## Purpose
+
+The 15–20 page Ukrainian LaTeX report.
+
+## Ownership
+
+- `main.tex` — preamble and section order
+- `sections/` — one file per report section, `00_abstract.tex` (Ukrainian + English), `appendix.tex`
+- `refs.bib` — only sources actually opened
+- `latexmkrc` — selects XeLaTeX on Overleaf
+
+## Local Contracts
+
+- XeLaTeX + polyglossia (Ukrainian) + CMU fonts; biblatex with biber
+- Compiled by the students on Overleaf (manual upload of `report/`, `figures/` and `results/numbers.tex`); never claim a compile or page count you have not seen
+- Figures are found in `figures/` or `../figures/`; numbers come from `results/numbers.tex` macros, never typed by hand
+
+## Work Guidance
+
+## Verification
+
+## Child DOX Index
+
+None.

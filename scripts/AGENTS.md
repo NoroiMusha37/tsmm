@@ -1,0 +1,26 @@
+# scripts/
+
+## Purpose
+
+One script per figure or table; `run_all.py` at the root runs every `scripts/*.py` in name order.
+
+## Ownership
+
+Empty so far.
+
+## Local Contracts
+
+- Each script is runnable on its own (`uv run python scripts/<name>.py`) and from `run_all.py` (cwd = repo root)
+- Figures go to `figures/` (pdf + png), numbers to `results/` (json/csv and `results/numbers.tex` macros)
+- Figure labels use math symbols and English only; Ukrainian captions live in the LaTeX sources
+- Deterministic: fixed seeds, explicit tolerances
+
+## Work Guidance
+
+## Verification
+
+- `uv run python run_all.py`
+
+## Child DOX Index
+
+None.

@@ -78,12 +78,13 @@ Default section order:
 
 When the user requests a durable behavior change, record it here or in the relevant child AGENTS.md
 
-- Git: stop before every commit and let the user review the changes; after approval, commit and push `main`
+- Git: Commit on your own without asking, but never push. Before every commit, review the new code critically (robust, optimized, readable, won't break) and fix what you find. Stop and ask the user whenever a question, clarification or decision comes up.
 - Commit messages: `[verb] rest of the message` (e.g. `[init] project`, `[add] some file`); never mention Claude in commits (no co-author trailer, no "Claude" in the message); keep messages short; doc-only tweaks go into the next real commit, not a separate one
 - Worktrees: merge the worktree branch into `main` locally, never push worktree branches, delete the worktree after a successful merge
 - Languages: report and slides in Ukrainian; no Ukrainian anywhere in code (identifiers, comments, docstrings, strings), `README.md` or agent docs; Ukrainian figure captions live in the LaTeX sources
 - LaTeX: not installed locally; write Overleaf-compatible sources, the students compile on Overleaf and report the log and page count
 - No licence: no LICENSE file and no licence mention anywhere in the repo
+- Code: no comments; very short docstrings only on really complex functions and classes
 - Python: dependencies via `uv add`, commands via `uv run`; DTOs as pydantic models in the module's `schemas.py`; `__init__.py` files stay empty; full-path imports
 
 ## Project
@@ -93,9 +94,14 @@ Bachelor research project (NaUKMA, *Theory of Systems and Mathematical Modelling
 ## Child DOX Index
 
 - `planning/AGENTS.md` — private, gitignored: agent plan (Plan 2), student overview (Plan 1), course PDF, progress log
+- `src/keen/AGENTS.md` — the `keen` package: parameters, model, analysis, solvers, control
+- `tests/AGENTS.md` — pytest suite and its fast/slow split
+- `scripts/AGENTS.md` — one script per figure/table, run by `run_all.py`
+- `report/AGENTS.md` — Ukrainian LaTeX report for Overleaf
+- `slides/AGENTS.md` — Ukrainian Beamer slides for Overleaf
 
-Root-owned files: `README.md` (public overview, install/run), `CLAUDE.md` (Claude Code facts), `pyproject.toml` (deps, tool config), `.gitignore`.
+Root-owned files: `README.md` (public overview, install/run), `CLAUDE.md` (Claude Code facts), `pyproject.toml` + `uv.lock` (deps, pytest config), `run_all.py` (regenerates results and figures), `.gitignore`.
 
-Planned folders (create a child AGENTS.md and add it here when each appears, WP0 onward): `src/keen/`, `tests/`, `scripts/`, `data/`, `results/`, `figures/`, `demo/`, `report/`, `slides/`.
+Planned folders (create a child AGENTS.md and add it here when each appears): `data/`, `results/`, `figures/`, `demo/`.
 
 The repo holds only what the course deliverables need (code, tests, data, results, figures, demo, report and slides sources) plus these agent docs; everything else stays in `planning/` or is not written.

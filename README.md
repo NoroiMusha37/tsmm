@@ -20,34 +20,32 @@ d' = κ(π)(1 − d/ν) − π + δ d,        π = 1 − ω − r d
 Base parameters follow Grasselli & Costa Lima (2012): α = 0.025, β = 0.02, δ = 0.01, ν = 3, r = 0.03,
 κ₀ = −0.0065, κ₁ = e⁻⁵, κ₂ = 20.
 
-## Planned layout
+## Layout
 
 ```
-src/keen/      model, derivatives, equilibria, stability, solvers, phase, continuation, bifurcation, lyapunov, control
+src/keen/      the keen package (parameters, model, analysis, solvers, control)
+tests/         pytest suite
 scripts/       one script per figure/table
-tests/         reference values, solver order, first-Lyapunov-coefficient test, optimal-control checks
-data/          real data used for calibration, with sources
-results/       generated numbers (json/csv, LaTeX macros)
-figures/       generated figures (pdf + png)
-demo/          live demo for the defense
-report/        LaTeX report (Ukrainian, compiled on Overleaf)
+run_all.py     runs every script in scripts/ to regenerate results/ and figures/
+report/        LaTeX report (Ukrainian)
 slides/        Beamer slides (Ukrainian)
 ```
 
-## Install and run (planned)
+## Install and run
 
 Requires Python 3.13 and [uv](https://docs.astral.sh/uv/).
 
 ```
 uv sync                       # create the environment from uv.lock
 uv run pytest -q              # fast tests
+uv run pytest -q -m slow      # long tests
 uv run python run_all.py      # regenerate results/ and figures/
-uv run python demo/demo.py    # interactive demo
 ```
 
 ## Report
 
-The LaTeX sources live in `report/` and `slides/` and are compiled with XeLaTeX on Overleaf.
+The LaTeX sources in `report/` and `slides/` compile with XeLaTeX (selected by `latexmkrc`), e.g. on Overleaf together
+with `figures/` and `results/numbers.tex`.
 
 ## References
 
@@ -55,7 +53,8 @@ The LaTeX sources live in `report/` and `slides/` and are compiled with XeLaTeX 
   financial fragility.* Mathematics and Financial Economics 6, 191–210.
 - B. Costa Lima, M. R. Grasselli, X.-S. Wang, J. Wu (2014). *Destabilizing a stable crisis: employment persistence and
   government intervention in macroeconomics.* Structural Change and Economic Dynamics 30, 30–51.
-- *Endogenous Cycles in a Keen–Goodwin Model with Minsky Debt* (arXiv:2603.29178, 2026).
+- R. Albarrán-García, M. Alvarez-Ramírez, C. García-Azpeitia (2026). *Endogenous Cycles in a Keen–Goodwin Model with
+  Minsky Debt.* arXiv:2603.29178.
 - S. Keen (1995). *Finance and economic breakdown: modeling Minsky's "financial instability hypothesis".* Journal of
   Post Keynesian Economics 17(4).
 - R. M. Goodwin (1967). *A growth cycle.*

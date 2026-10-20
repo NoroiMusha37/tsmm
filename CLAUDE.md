@@ -12,8 +12,9 @@ add short description of acquired knowledge here in bulleted list:
 - After work is done in worktrees - merge worktree branch into main locally (`git merge`); do NOT push worktree branches to remote; Delete worktree after successful merge;
 - If needed DTO model - create pydantic schema in separate schemas.py file related to working module
 - Never add anything to `__init__.py`. Use full-path imports.
-- Stop before every commit so the user can review; after approval, commit and push `main`. Message format: `[verb] rest of the message` (e.g. `[init] project`, `[add] some file`). Never mention Claude in commits: no `Co-Authored-By` trailer, no "Claude" in the message. Keep messages short; do not make separate commits for doc-only (.md) tweaks, include them in the next real commit.
+- Commit on your own without asking, but never push. Before every commit, review the new code critically (robust, optimized, readable, won't break) and fix what you find. Stop and ask the user whenever a question, clarification or decision comes up. Message format: `[verb] rest of the message` (e.g. `[init] project`, `[add] some file`). Never mention Claude in commits: no `Co-Authored-By` trailer, no "Claude" in the message. Keep messages short; do not make separate commits for doc-only (.md) tweaks, include them in the next real commit.
 - No licence: no LICENSE file, no licence mention anywhere.
+- No comments in code; very short docstrings only on really complex functions and classes.
 - No Ukrainian in code (identifiers, comments, docstrings, string literals) or README; Ukrainian only in the report and slides.
 - `planning/` is private and gitignored (plans, course PDF, progress log); commit only what the course deliverables need plus agent docs.
 - Python 3.13 venv managed by uv: `uv add <pkg>` (dev: `uv add --dev`), run with `uv run ...` (e.g. `uv run pytest -q`).
