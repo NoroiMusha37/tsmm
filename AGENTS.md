@@ -101,9 +101,10 @@ Bachelor research project (NaUKMA, *Theory of Systems and Mathematical Modelling
 - `slides/AGENTS.md` — Ukrainian Beamer slides for Overleaf
 - `results/AGENTS.md` — generated numbers and LaTeX macros
 - `figures/AGENTS.md` — generated figures
+- `demo/AGENTS.md` — live defense demo
 
 Root-owned files: `README.md` (public overview, install/run), `CLAUDE.md` (Claude Code facts), `pyproject.toml` + `uv.lock` (deps, pytest config), `run_all.py` (regenerates results and figures), `.gitignore`.
 
-Planned folders (create a child AGENTS.md and add it here when each appears): `data/`, `demo/`.
+Planned folders (create a child AGENTS.md and add it here when each appears): `data/`.
 
 The repo holds only what the course deliverables need (code, tests, data, results, figures, demo, report and slides sources) plus these agent docs; everything else stays in `planning/` or is not written.

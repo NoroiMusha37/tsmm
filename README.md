@@ -27,6 +27,9 @@ src/keen/      the keen package (parameters, model, analysis, solvers, control)
 tests/         pytest suite
 scripts/       one script per figure/table
 run_all.py     runs every script in scripts/ to regenerate results/ and figures/
+results/       generated numbers (LaTeX macros)
+figures/       generated figures (pdf + png)
+demo/          live demo
 report/        LaTeX report (Ukrainian)
 slides/        Beamer slides (Ukrainian)
 ```
@@ -40,6 +43,7 @@ uv sync                       # create the environment from uv.lock
 uv run pytest -q              # fast tests
 uv run pytest -q -m slow      # long tests
 uv run python run_all.py      # regenerate results/ and figures/
+uv run python demo/demo.py    # interactive demo
 ```
 
 ## Report
