@@ -7,6 +7,11 @@ One script per figure or table; `run_all.py` at the root runs every `scripts/*.p
 ## Ownership
 
 - `tab01_parameters.py` — base parameters and similarity numbers as `\kn...` macros
+- `fig01_goodwin_portrait.py` — F1 Goodwin vector field, nullclines, first-integral levels, orbit period
+- `fig02_goodwin_series.py` — F2 Goodwin time series
+- `fig03_keen_stable.py` — F3 convergent Keen path (series + 3D), early cycle period, settling time, max debt
+- `fig04_keen_crisis.py` — F4 crisis anatomy with continuation in u = 1/d
+- `fig05_nullclines.py` — F5 nullclines in the (ω, d) projection and 3D
 - `fig07_stiffness.py` — work–precision of DOPRI5/Radau/BDF/LSODA and Jacobian eigenvalues along the crisis path (≈ 80 s)
 - `tab02_equilibria.py` — equilibria, K₀–K₂, characteristic coefficients, eigenvalues, periods
 

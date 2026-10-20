@@ -30,6 +30,11 @@ def goodwin_rhs(t: float, y: NDArray[np.float64], p: KeenParams) -> NDArray[np.f
     )
 
 
+def debt_rate(omega: Real, d: Real, p: KeenParams) -> Real:
+    pi = profit_share(omega, d, p)
+    return investment(pi, p) * (1.0 - d / p.nu) - pi + p.delta * d
+
+
 def keen_rhs(t: float, y: NDArray[np.float64], p: KeenParams) -> NDArray[np.float64]:
     omega, lam, d = y
     pi = profit_share(omega, d, p)

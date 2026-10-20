@@ -5,6 +5,7 @@ description = "Keen debt-crisis model: analysis, simulation and control"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "contourpy>=1.4.0",
     "matplotlib>=3.11.2",
     "numpy>=2.5.4",
     "pydantic>=2.14.1",

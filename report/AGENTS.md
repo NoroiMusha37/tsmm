@@ -21,6 +21,8 @@ The 15–20 page Ukrainian LaTeX report.
 
 ## Verification
 
+- `uv run pytest -q tests/test_report.py` (macros defined, figures exist)
+
 ## Child DOX Index
 
 None.

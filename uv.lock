@@ -161,6 +161,7 @@ name = "keen"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "contourpy" },
     { name = "matplotlib" },
     { name = "numpy" },
     { name = "pydantic" },
@@ -175,6 +176,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "contourpy", specifier = ">=1.4.0" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "numpy", specifier = ">=2.5.4" },
     { name = "pydantic", specifier = ">=2.14.1" },

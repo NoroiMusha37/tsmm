@@ -50,3 +50,79 @@ $\knBoundaryLowEigPos$ за модулем, тож система жорстка
   модулем дійсна та уявна частини власних значень матриці Якобі вздовж кризової траєкторії.}
   \label{fig:stiffness}
 \end{figure}
+
+\subsection{Фазові портрети та режими динаміки}
+\label{sec:portraits}
+
+\paragraph{Модель Ґудвіна.} На рис.~\ref{fig:goodwin} зображено векторне поле системи~\eqref{eq:goodwin}, нуль-ізокліни
+$\omega = \bar\omega$ ($\dot\lambda = 0$) і $\lambda = \bar\lambda$ ($\dot\omega = 0$), лінії рівня першого інтеграла $V$ та
+орбіту зі старту $(0{,}8;\ 0{,}9)$. Орбіта замкнена: частка оплати праці коливається в межах
+$[\knGoodwinOrbitOmegaMin;\ \knGoodwinOrbitOmegaMax]$, зайнятість~--- у $[\knGoodwinOrbitLambdaMin;\ \knGoodwinOrbitLambdaMax]$.
+Її період $\knGoodwinOrbitPeriod$ року більший за період малих коливань $\knGoodwinPeriod$ року, бо центр нелінійний.
+Зайнятість випереджає частку зарплат на чверть циклу (рис.~\ref{fig:goodwin-series}): це механізм «хижак--жертва».
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{fig01_goodwin_portrait}
+  \caption{Фазовий портрет моделі Ґудвіна: векторне поле, нуль-ізокліни, лінії рівня першого інтеграла (пунктир) і
+  орбіта зі старту $(0{,}8;\ 0{,}9)$.}
+  \label{fig:goodwin}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{fig02_goodwin_series}
+  \caption{Часові ряди частки оплати праці та зайнятості в моделі Ґудвіна; пунктир~--- рівноважні значення.}
+  \label{fig:goodwin-series}
+\end{figure}
+
+\paragraph{Модель Кіна: збіжність до рівноваги.} Старт $(0{,}75;\ 0{,}75;\ 0{,}1)$ веде до $E_1$ (рис.~\ref{fig:stable}).
+Спочатку економіка проходить великі релаксаційні цикли з періодом близько $\knStableEarlyPeriod$ року, під час яких
+борг накопичується до $d = \knStableMaxDebt$ (на $\knStableMaxDebtTime$-му році), а потім коливання поступово згасають.
+Поблизу $E_1$ динаміка описується лінеаризацією: період $\knDampedPeriod$ року і зменшення амплітуди вдвічі за
+$\knHalfLife$ року. Траєкторія входить у $0{,}01$-окіл рівноваги лише через $\knStableSettleTime$ років, тобто затухання
+дуже повільне. Цей сценарій відповідає «великій помірності»: цикли слабшають, а борг тим часом залишається високим.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{fig03_keen_stable}
+  \caption{Траєкторія моделі Кіна зі старту $(0{,}75;\ 0{,}75;\ 0{,}1)$: часові ряди $\omega$, $\lambda$, $\pi$ і $d$
+  (ліворуч) та тривимірна траєкторія, що збігається до $E_1$ (праворуч, чорна точка).}
+  \label{fig:stable}
+\end{figure}
+
+\paragraph{Модель Кіна: боргова криза.} Старт $(0{,}75;\ 0{,}70;\ 0{,}1)$ відрізняється лише зайнятістю, але веде до
+кризи (рис.~\ref{fig:crisis}). Початкова частка прибутку $\pi = \knCrisisInitialPi$ дає інвестиції
+$\kappa = \knCrisisInitialKappa$ випуску, і вже за рік зайнятість зростає до $\knCrisisLambdaOneYear$. Далі кожен бум
+супроводжується інвестиціями, що перевищують випуск, а частка оплати праці загалом $\knCrisisYearsWagesAboveOne$ років
+перебуває вище одиниці: фірми фінансують зарплати боргом. Борг накопичується від циклу до циклу; перед колапсом інвестиції
+сягають $\kappa = \knCrisisMaxKappa$ випуску, після чого частка зарплат стрибає до $\knCrisisPeakOmega$
+($t \approx \knCrisisPeakOmegaTime$ року), прибуток стає глибоко від'ємним, і борг перетинає поріг $d = \knCrisisThreshold$
+при $t_c = \knCrisisTime$ року. Далі інтегруємо систему~\eqref{eq:compact} у змінних $u = 1/d$: до $t = \knCrisisHorizon$
+маємо $\omega \approx \knCrisisFinalOmega$, $\lambda \approx \knCrisisFinalLambda$, $u \approx \knCrisisFinalU$, тобто
+траєкторія прямує до кризової рівноваги $(0, 0, 0)$. Значення $\omega > 1$ та $\kappa > 1$ економічно неможливі; це
+обмеження моделі, яке ми обговорюємо в розділі~\ref{sec:conclusions}.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{fig04_keen_crisis}
+  \caption{Боргова криза зі старту $(0{,}75;\ 0{,}70;\ 0{,}1)$: частка оплати праці, зайнятість, борг (логарифмічна
+  шкала; пунктир~--- момент $d = 100$, після якого інтегруємо в змінних $u = 1/d$) та частка інвестицій.}
+  \label{fig:crisis}
+\end{figure}
+
+\paragraph{Нуль-ізокліни.} У тривимірному фазовому просторі нуль-ізокліни мають просту структуру:
+$\dot\omega = 0 \Leftrightarrow \lambda = \bar\lambda$ (площина), $\dot\lambda = 0 \Leftrightarrow \omega + rd = 1 - \bar\pi$
+(площина, паралельна осі $\lambda$), а $\dot d = 0$ не залежить від $\lambda$ і є циліндричною поверхнею над кривою в
+площині $(\omega, d)$. Тому найінформативніша проєкція~--- на площину $(\omega, d)$ (рис.~\ref{fig:nullclines}): усі три
+поверхні перетинаються лише в $E_1$, що узгоджується з єдиністю розв'язку~\eqref{eq:interior}. Кризова траєкторія
+обходить точку перетину все ширшими петлями, а збіжна~--- стискається до неї.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{fig05_nullclines}
+  \caption{Нуль-ізокліни моделі Кіна. Ліворуч: проєкція на площину $(\omega, d)$ з кривою $\dot d = 0$, прямою
+  $\dot\lambda = 0$ і проєкціями двох траєкторій. Праворуч: поверхні $\dot\omega = 0$ (синя), $\dot\lambda = 0$ (зелена),
+  $\dot d = 0$ (помаранчева) і збіжна траєкторія.}
+  \label{fig:nullclines}
+\end{figure}
