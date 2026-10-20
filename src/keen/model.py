@@ -55,3 +55,25 @@ def keen_rhs_dimensionless(
             x * (q.r_bar + q.delta_bar - kappa) + kappa - (1.0 - omega),
         ]
     )
+
+
+def keen_rhs_compact(t: float, z: NDArray[np.float64], p: KeenParams) -> NDArray[np.float64]:
+    omega, lam, u = z
+    pi = 1.0 - omega - p.r / u if u != 0.0 else -np.inf
+    kappa = investment(pi, p)
+    return np.array(
+        [
+            omega * (phillips(lam, p) - p.alpha),
+            lam * (kappa / p.nu - p.gamma),
+            u * (kappa / p.nu - p.r - p.delta) - u**2 * (kappa - (1.0 - omega)),
+        ]
+    )
+
+
+def goodwin_first_integral(omega: Real, lam: Real, p: KeenParams) -> Real:
+    omega_bar = 1.0 - p.nu * p.gamma
+    return (
+        (omega - omega_bar * np.log(omega)) / p.nu
+        + p.phi1 * (np.log(lam / (1.0 - lam)) + 1.0 / (1.0 - lam))
+        - (p.phi0 + p.alpha) * np.log(lam)
+    )

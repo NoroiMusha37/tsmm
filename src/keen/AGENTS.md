@@ -9,7 +9,7 @@ The `keen` Python package: model, analysis, solvers, continuation, control.
 - `schemas.py` — pydantic DTOs; `KeenParams` is frozen, validated, changed only via `replace(...)`
 - `params.py` — `BASE`, the Grasselli & Costa Lima (2012) base parameter set
 - `schemas.py` also holds `DimensionlessParams` (8 similarity numbers, built with `from_params`)
-- `model.py` — Phillips curve, investment function (exponent capped at `EXP_CAP`), Goodwin, Keen and dimensionless Keen right-hand sides; functions accept floats and arrays
+- `model.py` — Phillips curve, investment function (exponent capped at `EXP_CAP`), Goodwin, Keen, dimensionless Keen and compactified (u = 1/d, extended to u = 0) right-hand sides, Goodwin first integral; functions accept floats and arrays (the compact RHS is scalar only)
 - `results.py` — `tex_number` (Ukrainian decimal comma) and `write_numbers` (per-script macro fragments in `results/numbers/`, merged into `results/numbers.tex`, duplicates rejected)
 
 ## Local Contracts

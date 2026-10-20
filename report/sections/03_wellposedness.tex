@@ -1,1 +1,164 @@
 \section{Коректність моделі}
+\label{sec:wellposedness}
+
+Розглядаємо систему~\eqref{eq:keen} у фазовій області
+\[
+  \mathcal D = \{(\omega, \lambda, d) : \omega > 0,\ 0 < \lambda < 1,\ d \in \mathbb R\}.
+\]
+Позначимо $f$ її праву частину, $\gamma = \alpha + \beta + \delta$, і всюди вважаємо $\nu > 0$, $r > 0$,
+$\kappa_1, \kappa_2 > 0$, $\kappa_0 < \nu\gamma$, $\varphi_1 > 0$ та $\Phi(0) < \alpha$; базові параметри цим умовам
+задовольняють. Тоді існує єдине $\bar\pi = \kappa_2^{-1}\ln\bigl((\nu\gamma - \kappa_0)/\kappa_1\bigr)$, для якого
+$\kappa(\bar\pi) = \nu\gamma$, і $\kappa(\pi) > \nu\gamma \Leftrightarrow \pi > \bar\pi$.
+
+\begin{lemma}
+\label{lem:smooth}
+Поле $f$ нескінченно диференційовне в $\mathcal D$, отже, локально ліпшицеве. Для кожної початкової точки з
+$\mathcal D$ існує єдиний розв'язок на максимальному інтервалі $[0, T^*)$, і він неперервно залежить від початкових
+даних і параметрів.
+\end{lemma}
+
+\begin{proof}
+Компоненти $f$ складені з многочленів, експоненти та функції $(1 - \lambda)^{-2}$, яка гладка при $\lambda < 1$.
+Гладке поле локально ліпшицеве, тож теорема Пікара--Ліндельофа дає локальне існування та єдиність, а лема Ґронуолла~---
+неперервну залежність від даних і параметрів на кожному компактному відрізку часу.
+\end{proof}
+
+\begin{lemma}[додатна інваріантність]
+\label{lem:positive}
+Якщо $\omega(0) > 0$ і $\lambda(0) > 0$, то $\omega(t) > 0$ і $\lambda(t) > 0$ для всіх $t \in [0, T^*)$. Площини
+$\omega = 0$ і $\lambda = 0$ інваріантні.
+\end{lemma}
+
+\begin{proof}
+Рівняння для $\omega$ і $\lambda$ мають вигляд $\dot\omega = \omega\,g_1$, $\dot\lambda = \lambda\,g_2$ з неперервними
+вздовж розв'язку $g_1, g_2$, тому
+\[
+  \omega(t) = \omega(0)\exp\int_0^t g_1\,ds > 0, \qquad \lambda(t) = \lambda(0)\exp\int_0^t g_2\,ds > 0.
+\]
+Якщо $\omega(0) = 0$, то $\omega \equiv 0$ є розв'язком, і за єдиністю інших немає; так само для $\lambda$.
+\end{proof}
+
+\begin{lemma}[оцінки на скінченних відрізках]
+\label{lem:bounds}
+Нехай $T^* < \infty$. Тоді на $[0, T^*)$:
+\begin{enumerate}
+  \item $d$ обмежене знизу;
+  \item $\omega \ge \omega_{\min} > 0$ і $\lambda \ge \lambda_{\min} > 0$;
+  \item $\lambda \le \lambda^* < 1$;
+  \item $\omega$ і $d$ обмежені зверху.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+1. Для $d < 0$ маємо $1 - d/\nu > 1$ і $\kappa \ge \kappa_0$, тож, враховуючи $\omega > 0$,
+\[
+  \dot d \ge \kappa_0\Bigl(1 - \frac{d}{\nu}\Bigr) - 1 + \omega + (r + \delta)d \ge A + B d, \qquad
+  A = \kappa_0 - 1, \quad B = r + \delta - \kappa_0/\nu.
+\]
+Отже, поки $d < 0$, величина $|d|$ задовольняє $\tfrac{d}{dt}|d| \le |A| + |B|\,|d|$, і за лемою Ґронуолла
+$|d(t)| \le (|d(0)| + |A|T^*)\,e^{|B|T^*}$. Тому $d \ge d_{\min} := -(|d(0)| + |A|T^*)\,e^{|B|T^*}$ на $[0, T^*)$.
+
+2. Оскільки $\Phi \ge \Phi(0)$ і $\kappa \ge \kappa_0$, маємо
+$\dot\omega/\omega \ge \Phi(0) - \alpha$ і $\dot\lambda/\lambda \ge \kappa_0/\nu - \gamma$; інтегрування дає
+$\omega \ge \omega(0)e^{(\Phi(0) - \alpha)T^*} =: \omega_{\min}$ і аналогічно $\lambda_{\min}$.
+
+3. З пункту 1 $\pi = 1 - \omega - rd \le 1 + r|d_{\min}| =: \pi_{\max}$, тож $\kappa \le \kappa(\pi_{\max})$ і
+$\dot\lambda/\lambda \le c := \max\{\kappa(\pi_{\max})/\nu - \gamma, 0\}$. Крім того, $\lambda$ може зростати лише
+коли $\pi > \bar\pi$, тобто коли $\omega < \Omega := 1 + r|d_{\min}| - \bar\pi$. Візьмемо $\varepsilon \in (0, 1 -
+\lambda(0))$ настільки малим, що $M_\varepsilon := \Phi(1 - \varepsilon) - \alpha > 0$. Поки $\lambda \ge 1 -
+\varepsilon$, частка $\omega$ зростає зі швидкістю $\dot\omega/\omega \ge M_\varepsilon$, тож після входу в смугу
+$\lambda \ge 1 - \varepsilon$ не пізніше ніж через
+$\tau_\varepsilon = \max\{\ln(\Omega/\omega_{\min}), 0\}/M_\varepsilon$ виконується $\omega \ge \Omega$, і далі
+в смузі $\dot\lambda \le 0$. Тому за одне перебування в смузі
+\[
+  \lambda \le (1 - \varepsilon)e^{c\tau_\varepsilon}.
+\]
+Оскільки $M_\varepsilon \ge \varphi_1/\varepsilon^2 - \varphi_0 - \alpha$, маємо $\tau_\varepsilon = O(\varepsilon^2)$,
+а $-\ln(1 - \varepsilon) \ge \varepsilon$; отже, для малого $\varepsilon$ права частина менша за $1$. Звідси
+$\lambda \le \lambda^* := \max\{1 - \varepsilon, (1 - \varepsilon)e^{c\tau_\varepsilon}\} < 1$.
+
+4. З пункту 3 $\dot\omega/\omega \le \Phi(\lambda^*) - \alpha$, тож $\omega$ обмежене зверху числом $\omega_{\max}$. Для
+$d \ge 0$ маємо $-\kappa d/\nu \le -\kappa_0 d/\nu$, тому
+\[
+  \dot d \le \kappa(\pi_{\max}) - 1 + \omega_{\max} + \Bigl(r + \delta - \frac{\kappa_0}{\nu}\Bigr)d,
+\]
+і за теоремою порівняння $d$ обмежене зверху на $[0, T^*)$.
+\end{proof}
+
+\begin{theorem}[коректність за Адамаром]
+\label{thm:wellposed}
+Для будь-якої початкової точки з $\mathcal D$ розв'язок системи~\eqref{eq:keen} існує для всіх $t \ge 0$, єдиний,
+залишається в $\mathcal D$ і неперервно залежить від початкових даних і параметрів на кожному відрізку $[0, T]$.
+\end{theorem}
+
+\begin{proof}
+Якщо $T^* < \infty$, то розв'язок мусить залишити кожен компакт області $\mathcal D$. Але за лемою~\ref{lem:bounds} на
+$[0, T^*)$ він лежить у компакті
+$[\omega_{\min}, \omega_{\max}] \times [\lambda_{\min}, \lambda^*] \times [d_{\min}, d_{\max}] \subset \mathcal D$~---
+суперечність. Решта випливає з лем~\ref{lem:smooth} і~\ref{lem:positive}.
+\end{proof}
+
+Теорема~\ref{thm:wellposed} гарантує відсутність вибуху за скінченний час, але не обмеженість на нескінченному
+інтервалі. Для моделі Ґудвіна обмеженість справджується завдяки першому інтегралу.
+
+\begin{proposition}[перший інтеграл моделі Ґудвіна]
+\label{prop:goodwin-integral}
+Нехай $\bar\omega = 1 - \nu\gamma > 0$. Функція
+\[
+  V(\omega, \lambda) = \frac{\omega - \bar\omega\ln\omega}{\nu}
+    + \varphi_1\Bigl[\ln\frac{\lambda}{1 - \lambda} + \frac{1}{1 - \lambda}\Bigr] - (\varphi_0 + \alpha)\ln\lambda
+\]
+стала вздовж розв'язків системи~\eqref{eq:goodwin}. Усі розв'язки в $(0, \infty) \times (0, 1)$ обмежені й періодичні,
+крім рівноваги $(\bar\omega, \bar\lambda)$, $\Phi(\bar\lambda) = \alpha$.
+\end{proposition}
+
+\begin{proof}
+Оскільки $\lambda\,\partial_\lambda V = \Phi(\lambda) - \alpha$ і $\nu\,\omega\,\partial_\omega V = \omega - \bar\omega$,
+маємо
+\[
+  \dot V = \frac{\omega - \bar\omega}{\nu}\,(\Phi(\lambda) - \alpha) + (\Phi(\lambda) - \alpha)\,\frac{\bar\omega - \omega}{\nu} = 0.
+\]
+$V$ прямує до $+\infty$ на межі області: при $\omega \to 0$ через $-\bar\omega\ln\omega$, при $\omega \to \infty$ через
+$\omega/\nu$, при $\lambda \to 0$ через $(\varphi_1 - \varphi_0 - \alpha)\ln\lambda = (\Phi(0) - \alpha)\ln\lambda$,
+при $\lambda \to 1$ через $\varphi_1/(1 - \lambda)$. Функція $V$ є сумою строго опуклої функції від $\omega$ і функції
+від $\lambda$ з похідною $(\Phi(\lambda) - \alpha)/\lambda$, яка змінює знак лише в $\bar\lambda$. Отже, $V$ має єдиний
+мінімум у $(\bar\omega, \bar\lambda)$, а її лінії рівня~--- замкнені криві без рівноваг, тобто періодичні орбіти.
+Тотожність $\dot V = 0$ перевірено також символьно, а чисельно відносний дрейф $V$ уздовж траєкторії залишається
+на рівні похибки інтегрування.
+\end{proof}
+
+\begin{proposition}[модель Кіна не дисипативна]
+\label{prop:not-dissipative}
+Для базових параметрів система~\eqref{eq:keen} не має поглинаючої обмеженої множини: існує відкрита множина
+початкових точок, для яких $d(t) \to +\infty$, $\omega(t) \to 0$, $\lambda(t) \to 0$.
+\end{proposition}
+
+\begin{proof}
+У змінних $u = 1/d$ рівновага $(\omega, \lambda, u) = (0, 0, 0)$ локально асимптотично стійка (розділ~\ref{sec:qualitative}),
+тож її басейн притягання відкритий і непорожній. Траєкторії з цього басейну з $u > 0$ мають $d = 1/u \to +\infty$.
+\end{proof}
+
+Отже, вимогу дисипативності для моделі Кіна виконати неможливо, і це не вада аналізу, а математичний зміст боргової
+кризи: необмежене зростання боргу є одним із двох можливих фіналів.
+
+\begin{lemma}[гладке продовження в $u = 0$]
+\label{lem:compact}
+Заміна $u = 1/d$ переводить систему~\eqref{eq:keen} при $d > 0$ у систему
+\begin{equation}
+  \label{eq:compact}
+  \begin{aligned}
+    \dot\omega &= \omega\,[\Phi(\lambda) - \alpha], \qquad
+    \dot\lambda = \lambda\,\Bigl[\frac{\kappa(1 - \omega - r/u)}{\nu} - \gamma\Bigr], \\
+    \dot u &= u\,\Bigl[\frac{\kappa(1 - \omega - r/u)}{\nu} - r - \delta\Bigr] - u^2\,[\kappa(1 - \omega - r/u) - (1 - \omega)],
+  \end{aligned}
+\end{equation}
+права частина якої продовжується до нескінченно диференційовного поля на $\{u \ge 0\}$ значенням
+$\kappa(1 - \omega - r/u)|_{u = 0} = \kappa_0$.
+\end{lemma}
+
+\begin{proof}
+З $\dot u = -\dot d/d^2 = -u^2\dot d$ отримуємо~\eqref{eq:compact} \cite{GrasselliCostaLima2012}. Далі,
+$\kappa(1 - \omega - r/u) = \kappa_0 + \kappa_1 e^{\kappa_2(1 - \omega)}\,e^{-\kappa_2 r/u}$, а кожна похідна функції
+$e^{-\kappa_2 r/u}$ за $u$ має вигляд $P(1/u)\,e^{-\kappa_2 r/u}$ з многочленом $P$ і прямує до нуля при $u \to 0^+$.
+Тому всі односторонні похідні в $u = 0$ існують і неперервні.
+\end{proof}
