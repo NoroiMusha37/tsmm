@@ -1,3 +1,4 @@
+import itertools
 import math
 from collections.abc import Callable
 
@@ -51,3 +52,60 @@ def numerical_jacobian(f: Callable[[Vector], Vector], y: Vector, h: float = 1e-6
         step[i] = h * max(1.0, abs(y[i]))
         columns.append((f(y + step) - f(y - step)) / (2.0 * step[i]))
     return np.column_stack(columns)
+
+
+def _symmetric(shape: tuple[int, ...], entries: dict[tuple[int, ...], float]) -> NDArray[np.float64]:
+    tensor = np.zeros(shape)
+    for index, value in entries.items():
+        for permutation in set(itertools.permutations(index[1:])):
+            tensor[(index[0], *permutation)] = value
+    return tensor
+
+
+def keen_second_derivatives(y: Vector, p: KeenParams) -> NDArray[np.float64]:
+    omega, lam, d = y
+    pi = profit_share(omega, d, p)
+    k1, k2 = investment_derivative(pi, p, 1), investment_derivative(pi, p, 2)
+    s = 1.0 - d / p.nu
+    r, nu = p.r, p.nu
+    return _symmetric(
+        (3, 3, 3),
+        {
+            (0, 0, 1): phillips_derivative(lam, p, 1),
+            (0, 1, 1): omega * phillips_derivative(lam, p, 2),
+            (1, 0, 0): lam * k2 / nu,
+            (1, 0, 1): -k1 / nu,
+            (1, 0, 2): r * lam * k2 / nu,
+            (1, 1, 2): -r * k1 / nu,
+            (1, 2, 2): r**2 * lam * k2 / nu,
+            (2, 0, 0): k2 * s,
+            (2, 0, 2): r * k2 * s + k1 / nu,
+            (2, 2, 2): r**2 * k2 * s + 2.0 * r * k1 / nu,
+        },
+    )
+
+
+def keen_third_derivatives(y: Vector, p: KeenParams) -> NDArray[np.float64]:
+    omega, lam, d = y
+    pi = profit_share(omega, d, p)
+    k2, k3 = investment_derivative(pi, p, 2), investment_derivative(pi, p, 3)
+    s = 1.0 - d / p.nu
+    r, nu = p.r, p.nu
+    return _symmetric(
+        (3, 3, 3, 3),
+        {
+            (0, 0, 1, 1): phillips_derivative(lam, p, 2),
+            (0, 1, 1, 1): omega * phillips_derivative(lam, p, 3),
+            (1, 0, 0, 0): -lam * k3 / nu,
+            (1, 0, 0, 1): k2 / nu,
+            (1, 0, 0, 2): -r * lam * k3 / nu,
+            (1, 0, 1, 2): r * k2 / nu,
+            (1, 0, 2, 2): -(r**2) * lam * k3 / nu,
+            (1, 1, 2, 2): r**2 * k2 / nu,
+            (1, 2, 2, 2): -(r**3) * lam * k3 / nu,
+            (2, 0, 0, 0): -k3 * s,
+            (2, 0, 0, 2): -r * k3 * s - k2 / nu,
+            (2, 0, 2, 2): -(r**2) * k3 * s - 2.0 * r * k2 / nu,
+            (2, 2, 2, 2): -(r**3) * k3 * s - 3.0 * r**2 * k2 / nu,
+        },
+    )

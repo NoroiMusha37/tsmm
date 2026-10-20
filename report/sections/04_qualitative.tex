@@ -110,6 +110,107 @@ $\knBoundaryHighEigNeg$, $\knBoundaryHighEigMid$, $\knBoundaryHighEigPos$. Об�
 \cite{GrasselliCostaLima2012}. Величезні за модулем власні значення в першій точці свідчать про жорсткість системи, яку
 враховуємо в розділі~\ref{sec:numerics}.
 
+\subsection{Біфуркація Андронова--Хопфа}
+\label{sec:hopf}
+
+Біфуркаційним параметром оберемо чутливість інвестицій до прибутку $\kappa_2$, залишаючи $\kappa_1$ сталим. Зі
+зростанням $\kappa_2$ рівноважна частка прибутку $\bar\pi$ спадає, а боргове навантаження $\bar d$ росте, тож згідно з
+теоремою~\ref{thm:stability} стійкість втрачається, коли $K_2$ змінює знак.
+
+\begin{proposition}
+\label{prop:hopf}
+Нехай $A = \nu\gamma - \kappa_0 > 0$, $L = \ln(A/\kappa_1)$, $\sigma = \alpha + \beta$. Тоді $K_2 = 0$ тоді й лише тоді,
+коли
+\[
+  \kappa_2 = \kappa_2^* = \frac{L}{\nu\delta} - \frac{\sigma}{\delta A},
+\]
+причому $E_1$ стійка при $\kappa_2 < \kappa_2^*$ і нестійка при $\kappa_2 > \kappa_2^*$. У точці $\kappa_2^*$ матриця
+$J(E_1)$ має пару суто уявних власних значень $\pm i\omega_0$, $\omega_0 = \sqrt{K_0K_1}$, і дійсне власне значення
+$-\sigma < 0$, а умова трансверсальності виконується:
+\[
+  \frac{d\,\mathrm{Re}\,s}{d\kappa_2}\Big|_{\kappa_2^*} = \frac{\omega_0^2}{2(\omega_0^2 + \sigma^2)}\cdot\frac{rA\delta}{\sigma} > 0.
+\]
+\end{proposition}
+
+\begin{proof}
+З~\eqref{eq:interior} $\bar\pi = L/\kappa_2$, $1 - \bar d/\nu = -\delta/\sigma + L/(\nu\sigma\kappa_2)$ і
+$\kappa'(\bar\pi) = \kappa_2 A$, тому
+\[
+  K_2 = 1 + \frac{\kappa_2A\delta}{\sigma} - \frac{AL}{\nu\sigma},
+\]
+лінійна зростаюча функція $\kappa_2$, що обертається в нуль при $\kappa_2^*$. За теоремою~\ref{thm:stability} звідси
+випливає зміна стійкості. При $K_2 = 0$ маємо $a_1 = \sigma$, $a_3 = \sigma a_2$, і
+$p(s) = (s + \sigma)(s^2 + K_0K_1)$. Диференціюючи $p(s; \kappa_2) = 0$ неявно, отримуємо
+$ds/d\kappa_2 = -(a_1's^2 + a_2's + a_3')/p'(s)$. Оскільки $a_3' = \sigma a_2'$, внесок $a_2'$ при $s = i\omega_0$
+суто уявний, а внесок $a_1' = -rK_2' = -rA\delta/\sigma$ дає наведену дійсну частину.
+\end{proof}
+
+За базових параметрів $\kappa_2^* = \knHopfKappaTwo$, а в точці біфуркації
+$E_1 = (\knHopfOmega;\ \bar\lambda;\ \knHopfDebt)$, $\bar\pi = \knHopfPi$, тобто борг становить
+$\bar d/\nu = \knHopfLeverage$ капіталу (проти $\knEqLeverage$ при $\kappa_2 = \knKappaTwo$). Власні значення:
+$\pm\knHopfFrequency\,i$ (період $\knHopfPeriod$ року) і $\knHopfRealRoot$; швидкість перетину уявної осі
+$d\,\mathrm{Re}\,s/d\kappa_2 = \knHopfTransversality > 0$ (аналітична формула збігається з чисельним диференціюванням
+власних значень). Отже, за теоремою Андронова--Хопфа в $\kappa_2^*$ від $E_1$ відгалужується сім'я періодичних
+розв'язків.
+
+\subsection{Перша ляпуновська величина}
+\label{sec:lyapunov-coefficient}
+
+Тип біфуркації визначає знак першої ляпуновської величини \cite{Kuznetsov2004}. Нехай $A = J(E_1)$ при $\kappa_2^*$,
+$Aq = i\omega_0q$, $A^{\mathsf T}p = -i\omega_0p$, $\langle q, q\rangle = \langle p, q\rangle = 1$, де
+$\langle x, y\rangle = \bar x^{\mathsf T}y$, а $B$ і $C$~--- полілінійні форми з другими і третіми похідними поля:
+$B_i(x, y) = \sum_{j,k}\partial^2f_i/\partial x_j\partial x_k\,x_jy_k$,
+$C_i(x, y, z) = \sum_{j,k,m}\partial^3f_i/\partial x_j\partial x_k\partial x_m\,x_jy_kz_m$. Тоді
+\[
+  l_1 = \frac{1}{2\omega_0}\,\mathrm{Re}\Bigl[\langle p, C(q, q, \bar q)\rangle - 2\langle p, B(q, A^{-1}B(q, \bar q))\rangle
+        + \langle p, B(\bar q, (2i\omega_0I - A)^{-1}B(q, q))\rangle\Bigr].
+\]
+Другі та треті похідні поля обчислено аналітично (додаток~\ref{app:derivatives}) і перевірено символьно, а реалізацію формули~--- на
+нормальній формі $\dot x = -\omega_0y + ax(x^2 + y^2)$, $\dot y = \omega_0x + ay(x^2 + y^2)$, $\dot z = -z$, для якої
+$l_1 = 2a/\omega_0$. Для моделі Кіна в координатах $(\omega, \lambda, d)$ з указаним нормуванням
+\[
+  l_1 = \knFirstLyapunov > 0.
+\]
+Величина $l_1$ залежить від координат і нормування власних векторів, але її знак~--- ні (це також перевірено
+перерахунком у масштабованих координатах). Отже, \emph{біфуркація субкритична}: при $\kappa_2 < \kappa_2^*$ стійку
+рівновагу оточує \emph{нестійкий} граничний цикл, який стискається до $E_1$ при $\kappa_2 \to \kappa_2^*$, а при
+$\kappa_2 > \kappa_2^*$ малих стійких циклів немає.
+
+Чисельна перевірка підтверджує висновок (табл.~\ref{tab:hopf-shocks}). Збурюємо $E_1$ вздовж $\pm\mathrm{Re}\,q$
+(одиничний вектор, майже паралельний осі $\lambda$) і інтегруємо $\knShockHorizon$ років. При
+$\kappa_2 = \knShockSevenEightKappa$ малий поштовх в один бік згасає, а в інший уже веде до кризи: межа басейну~---
+нестійкий цикл~--- проходить на відстані порядку $10^{-2}$ від рівноваги і несиметрична. При
+$\kappa_2 = \knShockEightOneKappa$, ближче до $\kappa_2^*$, згасають лише менші поштовхи, а при
+$\kappa_2 = \knShockEightFiveKappa > \kappa_2^*$ будь-який поштовх закінчується кризою. Нестійкий цикл є межею
+«коридору стабільності»: малі шоки економіка поглинає, великі виштовхують її в кризу, і зі зростанням боргового
+навантаження коридор звужується до нуля~--- математична форма тези Мінскі «стабільність дестабілізує»
+\cite{Keen1995}.
+
+\begin{table}[ht]
+  \centering
+  \caption{Момент кризи (роки) після поштовху $\pm a\,\mathrm{Re}\,q$ від $E_1$; «---» означає відсутність кризи за
+  $\knShockHorizon$ років}
+  \label{tab:hopf-shocks}
+  \begin{tabular}{cccc}
+    \hline
+    $\kappa_2$ & $a$ & $+a\,\mathrm{Re}\,q$ & $-a\,\mathrm{Re}\,q$ \\
+    \hline
+    $\knShockSevenEightKappa$ & $\knShockSevenEightSmall$ & $\knShockSevenEightSmallPlus$ & $\knShockSevenEightSmallMinus$ \\
+    $\knShockSevenEightKappa$ & $\knShockSevenEightLarge$ & $\knShockSevenEightLargePlus$ & $\knShockSevenEightLargeMinus$ \\
+    $\knShockEightOneKappa$ & $\knShockEightOneSmall$ & $\knShockEightOneSmallPlus$ & $\knShockEightOneSmallMinus$ \\
+    $\knShockEightOneKappa$ & $\knShockEightOneLarge$ & $\knShockEightOneLargePlus$ & $\knShockEightOneLargeMinus$ \\
+    $\knShockEightFiveKappa$ & $\knShockEightFiveSmall$ & $\knShockEightFiveSmallPlus$ & $\knShockEightFiveSmallMinus$ \\
+    $\knShockEightFiveKappa$ & $\knShockEightFiveLarge$ & $\knShockEightFiveLargePlus$ & $\knShockEightFiveLargeMinus$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Для порівняння, у \cite{AlbarranGarcia2026} з обмеженою функцією інвестицій
+$\kappa(\pi) = \kappa_0 + \kappa_1\arctan(\kappa_2\pi + \kappa_3)$ біфуркацію Хопфа названо «узгодженою із
+суперкритичною» на основі чисельних експериментів, а обчислення $l_1$ відкладено. Знак $l_1$ визначається похідними
+$\kappa''$ і $\kappa'''$ у точці $\bar\pi$, тож тип біфуркації залежить від форми функції інвестицій. Для
+експоненційної $\kappa$ ми встановили його аналітично: біфуркація субкритична.
+
 \subsection{Стійкість кризової рівноваги та бістабільність}
 \label{sec:bad-equilibrium}
 

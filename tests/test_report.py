@@ -16,6 +16,12 @@ def test_every_number_macro_is_defined() -> None:
     assert used <= defined, sorted(used - defined)
 
 
+def test_sources_have_no_control_characters() -> None:
+    for path in latex_sources() + [ROOT / "results" / "numbers.tex"]:
+        text = path.read_text(encoding="utf-8")
+        assert not any(ord(ch) < 32 and ch not in "\n\t" for ch in text), path
+
+
 def test_every_included_figure_exists() -> None:
     included = {name for path in latex_sources() for name in FIGURE.findall(path.read_text(encoding="utf-8"))}
     missing = [name for name in included if not (ROOT / "figures" / f"{name}.pdf").exists()]

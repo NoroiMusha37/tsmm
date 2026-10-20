@@ -8,7 +8,7 @@ from keen.equilibria import employment_equilibrium
 from keen.model import investment, phillips
 from keen.schemas import KeenParams
 from keen.solvers.schemas import IntegrationResult
-from keen.solvers.wrappers import check_keen_domain, debt_threshold, employment_guard, in_keen_domain, integrate
+from keen.solvers.wrappers import simulate
 from keen.stability import linearization_coefficients
 
 
@@ -59,35 +59,5 @@ def critical_gain(p: KeenParams) -> float:
     return max(hurwitz, positive_trace, 0.0)
 
 
-def simulate_feedback(
-    y0: ArrayLike,
-    t_end: float,
-    p: KeenParams,
-    gain: float,
-    *,
-    method: str = "LSODA",
-    rtol: float = 1e-10,
-    atol: float = 1e-12,
-    threshold: float = 100.0,
-    t_eval: ArrayLike | None = None,
-) -> IntegrationResult:
-    args = (p, gain, employment_equilibrium(p))
-    result = integrate(
-        feedback_rhs,
-        (0.0, t_end),
-        y0,
-        method=method,
-        args=args,
-        rtol=rtol,
-        atol=atol,
-        events=(debt_threshold(threshold), employment_guard()),
-        t_eval=t_eval,
-        jac=feedback_jacobian,
-        is_valid=in_keen_domain,
-    )
-    if not result.success:
-        raise RuntimeError(f"integration failed: {result.message}")
-    if result.t_events[1].size:
-        raise ValueError(f"employment reached 1 at t = {result.t_events[1][0]}")
-    check_keen_domain(result.y)
-    return result
+def simulate_feedback(y0: ArrayLike, t_end: float, p: KeenParams, gain: float, **options: object) -> IntegrationResult:
+    return simulate(feedback_rhs, feedback_jacobian, (p, gain, employment_equilibrium(p)), y0, t_end, **options)

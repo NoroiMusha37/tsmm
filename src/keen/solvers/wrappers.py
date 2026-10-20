@@ -24,7 +24,7 @@ def debt_threshold(threshold: float = 100.0) -> Event:
     return make_event(lambda t, y, *args: y[2] - threshold, terminal=True, direction=1.0)
 
 
-def employment_guard(margin: float = 1e-9) -> Event:
+def employment_guard(margin: float = 1e-6) -> Event:
     return make_event(lambda t, y, *args: 1.0 - margin - y[1], terminal=True, direction=-1.0)
 
 
@@ -93,10 +93,17 @@ def check_keen_domain(y: NDArray[np.float64]) -> None:
         raise ValueError("trajectory left the domain omega > 0, 0 < lambda < 1")
 
 
-def simulate_keen(
+def crisis_time(result: IntegrationResult) -> float | None:
+    times = [float(t[0]) for t in result.t_events if t.size]
+    return min(times) if times else None
+
+
+def simulate(
+    rhs: Rhs,
+    jac: Callable[..., NDArray[np.float64]],
+    args: tuple[object, ...],
     y0: ArrayLike,
     t_end: float,
-    p: KeenParams,
     *,
     method: str = "LSODA",
     rtol: float = 1e-10,
@@ -104,22 +111,25 @@ def simulate_keen(
     threshold: float = 100.0,
     t_eval: ArrayLike | None = None,
 ) -> IntegrationResult:
+    """Integrate until t_end or a crisis: debt above threshold or employment saturated (1 - lambda < 1e-6)."""
     result = integrate(
-        keen_rhs,
+        rhs,
         (0.0, t_end),
         y0,
         method=method,
-        args=(p,),
+        args=args,
         rtol=rtol,
         atol=atol,
         events=(debt_threshold(threshold), employment_guard()),
         t_eval=t_eval,
-        jac=keen_jacobian,
+        jac=jac,
         is_valid=in_keen_domain,
     )
     if not result.success:
         raise RuntimeError(f"integration failed: {result.message}")
-    if result.t_events[1].size:
-        raise ValueError(f"employment reached 1 at t = {result.t_events[1][0]}")
     check_keen_domain(result.y)
     return result
+
+
+def simulate_keen(y0: ArrayLike, t_end: float, p: KeenParams, **options: object) -> IntegrationResult:
+    return simulate(keen_rhs, keen_jacobian, (p,), y0, t_end, **options)

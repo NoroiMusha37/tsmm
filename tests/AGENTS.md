@@ -11,12 +11,13 @@ pytest suite: reference values, invariants, solver accuracy, control checks.
 - `test_derivation.py` — SymPy derivation of Goodwin/Keen from the model identities and of the dimensionless form
 - `test_model.py` — similarity numbers, overflow cap, array support, original vs dimensionless trajectories
 - `test_feedback.py` — closed-loop polynomial (SymPy, numeric), Jacobian, k_crit = 0.000812, shock experiments at κ₂ = 85, base rescue with k = 0.2
+- `test_hopf.py` — derivative tensors vs SymPy, l₁ routine on the normal form, κ₂*, transversality, l₁ = 14.04, sign invariance, shock experiments (slow)
 - `test_invariants.py` — Goodwin first integral (SymPy + drift), domain invariance on the crisis path (LSODA, crisis at t ≈ 91.3), compactified system
 - `test_derivatives.py` — Φ/κ derivatives and analytic Jacobians vs finite differences
 - `test_reference_values.py` — every equilibrium/stability row of the plan's acceptance table
 - `test_solvers.py` — DOPRI5 tableau vs SciPy, order 5, dense output, events, backward time, Goodwin integral, crisis time for all methods
 - `test_phase.py` — `debt_rate`, contour extraction, crisis continuation to the bad equilibrium
-- `test_report.py` — every `\kn` macro used in report/slides is defined and every included figure exists
+- `test_report.py` — every `\kn` macro used in report/slides is defined, every included figure exists, no control characters in LaTeX sources
 - `test_results.py` — LaTeX number formatting and macro fragments
 
 ## Local Contracts

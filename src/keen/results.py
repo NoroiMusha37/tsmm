@@ -34,7 +34,7 @@ def write_numbers(name: str, values: dict[str, str], root: Path = RESULTS_DIR) -
                 raise ValueError(rf"macro \kn{key} defined in {owners[key]} and {fragment}")
             owners[key] = fragment
     fragments_dir.mkdir(parents=True, exist_ok=True)
-    (fragments_dir / f"{name}.tex").write_text(fragments[name], encoding="utf-8")
+    (fragments_dir / f"{name}.tex").write_text(fragments[name], encoding="utf-8", newline="\n")
     target = root / "numbers.tex"
-    target.write_text("".join(text for _, text in sorted(fragments.items())), encoding="utf-8")
+    target.write_text("".join(text for _, text in sorted(fragments.items())), encoding="utf-8", newline="\n")
     return target

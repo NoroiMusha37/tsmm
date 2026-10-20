@@ -5,6 +5,7 @@ from matplotlib.widgets import Slider
 from keen.control.feedback import simulate_feedback
 from keen.params import BASE
 from keen.solvers.schemas import IntegrationResult
+from keen.solvers.wrappers import crisis_time
 
 OMEGA0, LAMBDA0 = 0.9, 0.9
 T_END = 300.0
@@ -19,8 +20,9 @@ def compute(d0: float, kappa2: float, gain: float) -> IntegrationResult:
 
 
 def describe(result: IntegrationResult) -> str:
-    if result.status == 1:
-        return f"debt crisis at t = {result.t_events[0][0]:.1f} years"
+    t_crisis = crisis_time(result)
+    if t_crisis is not None:
+        return f"debt crisis at t = {t_crisis:.1f} years"
     return "economy converges to the good equilibrium"
 
 

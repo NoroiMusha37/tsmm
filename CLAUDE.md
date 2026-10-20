@@ -18,5 +18,5 @@ add short description of acquired knowledge here in bulleted list:
 - No Ukrainian in code (identifiers, comments, docstrings, string literals) or README; Ukrainian only in the report and slides.
 - `planning/` is private and gitignored (plans, course PDF, progress log); commit only what the course deliverables need plus agent docs.
 - Python 3.13 venv managed by uv: `uv add <pkg>` (dev: `uv add --dev`), run with `uv run ...` (e.g. `uv run pytest -q`).
-- Windows 11; PowerShell 5.1 is the primary shell, Git Bash is also available.
+- Windows 11; PowerShell 5.1 is the primary shell, Git Bash is also available. Git Bash heredocs and inline `python -c` mangle backslashes (a double backslash collapses to one, `\r` and `\f` turn into control characters): write LaTeX, regexes and any backslash-heavy text only with the Write/Edit tools or a script file.
 - No LaTeX installed locally: write Overleaf-compatible XeLaTeX + polyglossia sources; the students compile on Overleaf. Never claim a compile or page count you have not seen.
