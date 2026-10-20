@@ -71,3 +71,34 @@ class LinearizationCoefficients(BaseModel):
     k1: float
     k2: float
     kappa_prime: float
+
+
+class PeriodicOrbit(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    kappa2: float
+    omega: float
+    d: float
+    period: float
+    multipliers: tuple[float, float]
+    omega_range: tuple[float, float]
+    lam_range: tuple[float, float]
+    d_range: tuple[float, float]
+
+
+class DiagramSample(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    kappa2: float
+    crisis_time: float | None
+    maxima: list[float]
+    minima: list[float]
+    amplitude_growth: float | None
+
+    @property
+    def regime(self) -> str:
+        if self.crisis_time is not None:
+            return "crisis"
+        if self.amplitude_growth is None or self.amplitude_growth < 0.99:
+            return "decaying"
+        return "growing" if self.amplitude_growth > 1.01 else "sustained"

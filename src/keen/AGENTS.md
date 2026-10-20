@@ -20,6 +20,9 @@ The `keen` Python package: model, analysis, solvers, continuation, control.
 - `plotting.py` — Agg backend, shared style, `new_figure`, `save_figure` (pdf + png into `figures/`)
 - `derivatives.py` also holds `keen_second_derivatives`/`keen_third_derivatives` (Appendix A.3 tensors, checked against SymPy)
 - `phase.py` — crisis continuation in u = 1/d (`continue_in_compact_coordinates`), zero-level curves via contourpy for nullclines
+- `phase.py` also: Poincaré map on λ = λ̄ (upward), `find_periodic_orbit` (Newton, FD 2x2 Jacobian), `monodromy`, Floquet multipliers, `stable_manifold` (backward integration), `classify`, `basin_boundary_debt` (bisection)
+- `continuation.py` — generic `pseudo_arclength`, E₁ branch in κ₂, Hopf location (a₁a₂ − a₃ sign change + brentq), saddle-cycle branch (secant predictor)
+- `bifurcation.py` — `local_extrema`, `amplitude_growth`, `brute_force_diagram` (`DiagramSample.regime`: decaying/growing/sustained/crisis)
 - `results.py` — `tex_number` (Ukrainian decimal comma) and `write_numbers` (per-script macro fragments in `results/numbers/`, merged into `results/numbers.tex`, duplicates rejected)
 
 ## Local Contracts

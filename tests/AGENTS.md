@@ -7,6 +7,7 @@ pytest suite: reference values, invariants, solver accuracy, control checks.
 ## Ownership
 
 - `test_params.py` — base parameter values, Phillips-curve anchors, `KeenParams` validation
+- `test_cycles.py` — saddle cycle (§3), Poincaré fixed point, multipliers vs divergence, pseudo-arclength, E₁ branch + Hopf, extrema; slow: cycle branch, d₀*, regimes
 - `test_demo.py` — demo scenarios (stable, crisis, rescue) run under 2 s
 - `test_derivation.py` — SymPy derivation of Goodwin/Keen from the model identities and of the dimensionless form
 - `test_model.py` — similarity numbers, overflow cap, array support, original vs dimensionless trajectories
