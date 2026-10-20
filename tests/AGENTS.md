@@ -12,6 +12,7 @@ pytest suite: reference values, invariants, solver accuracy, control checks.
 - `test_invariants.py` — Goodwin first integral (SymPy + drift), domain invariance on the crisis path (LSODA, crisis at t ≈ 91.3), compactified system
 - `test_derivatives.py` — Φ/κ derivatives and analytic Jacobians vs finite differences
 - `test_reference_values.py` — every equilibrium/stability row of the plan's acceptance table
+- `test_solvers.py` — DOPRI5 tableau vs SciPy, order 5, dense output, events, backward time, Goodwin integral, crisis time for all methods
 - `test_results.py` — LaTeX number formatting and macro fragments
 
 ## Local Contracts

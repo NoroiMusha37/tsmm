@@ -13,6 +13,10 @@ The `keen` Python package: model, analysis, solvers, continuation, control.
 - `derivatives.py` — Φ and κ derivatives of any order, analytic Goodwin/Keen Jacobians (pass as `jac=` to Radau/BDF), central-difference `numerical_jacobian`
 - `equilibria.py` — Goodwin centre, interior equilibrium E₁ (closed form, `InteriorEquilibrium` DTO), boundary roots of F(d) by sign scan + brentq
 - `stability.py` — K₀, K₁, K₂ (`LinearizationCoefficients`), characteristic coefficients, Routh–Hurwitz, eigenvalues at E₁/boundary/bad equilibrium, Goodwin frequency
+- `solvers/dopri5.py` — own Dormand–Prince 5(4): `dopri5_step`, `dense_output`, adaptive `dopri5` (PI control, events via brentq on the dense output, t_eval, backward time, `is_valid` step rejection)
+- `solvers/wrappers.py` — `integrate` (own DOPRI5 or SciPy with the same `IntegrationResult`), events `debt_threshold`/`employment_guard`, `simulate_keen` (analytic Jacobian, domain rejection, raises if λ reaches the guard or the domain is left)
+- `solvers/schemas.py` — `Event` protocol, `IntegrationResult`
+- `plotting.py` — Agg backend, shared style, `new_figure`, `save_figure` (pdf + png into `figures/`)
 - `results.py` — `tex_number` (Ukrainian decimal comma) and `write_numbers` (per-script macro fragments in `results/numbers/`, merged into `results/numbers.tex`, duplicates rejected)
 
 ## Local Contracts
