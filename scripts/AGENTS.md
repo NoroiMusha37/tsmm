@@ -7,6 +7,7 @@ One script per figure or table; `run_all.py` at the root runs every `scripts/*.p
 ## Ownership
 
 - `tab01_parameters.py` — base parameters and similarity numbers as `\kn...` macros
+- `tab02_equilibria.py` — equilibria, K₀–K₂, characteristic coefficients, eigenvalues, periods
 
 ## Local Contracts
 

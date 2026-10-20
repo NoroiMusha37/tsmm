@@ -10,6 +10,9 @@ The `keen` Python package: model, analysis, solvers, continuation, control.
 - `params.py` — `BASE`, the Grasselli & Costa Lima (2012) base parameter set
 - `schemas.py` also holds `DimensionlessParams` (8 similarity numbers, built with `from_params`)
 - `model.py` — Phillips curve, investment function (exponent capped at `EXP_CAP`), Goodwin, Keen, dimensionless Keen and compactified (u = 1/d, extended to u = 0) right-hand sides, Goodwin first integral; functions accept floats and arrays (the compact RHS is scalar only)
+- `derivatives.py` — Φ and κ derivatives of any order, analytic Goodwin/Keen Jacobians (pass as `jac=` to Radau/BDF), central-difference `numerical_jacobian`
+- `equilibria.py` — Goodwin centre, interior equilibrium E₁ (closed form, `InteriorEquilibrium` DTO), boundary roots of F(d) by sign scan + brentq
+- `stability.py` — K₀, K₁, K₂ (`LinearizationCoefficients`), characteristic coefficients, Routh–Hurwitz, eigenvalues at E₁/boundary/bad equilibrium, Goodwin frequency
 - `results.py` — `tex_number` (Ukrainian decimal comma) and `write_numbers` (per-script macro fragments in `results/numbers/`, merged into `results/numbers.tex`, duplicates rejected)
 
 ## Local Contracts

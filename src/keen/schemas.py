@@ -49,3 +49,25 @@ class DimensionlessParams(BaseModel):
             kappa1=p.kappa1,
             kappa2=p.kappa2,
         )
+
+
+class InteriorEquilibrium(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    omega: float
+    lam: float
+    d: float
+    pi: float
+
+    @property
+    def state(self) -> tuple[float, float, float]:
+        return self.omega, self.lam, self.d
+
+
+class LinearizationCoefficients(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    k0: float
+    k1: float
+    k2: float
+    kappa_prime: float

@@ -1,2 +1,128 @@
 \section{Якісний аналіз}
 \label{sec:qualitative}
+
+\subsection{Стаціонарні стани}
+\label{sec:equilibria}
+
+\paragraph{Модель Ґудвіна.} Система~\eqref{eq:goodwin} має тривіальну рівновагу $(0, 0)$ і внутрішню
+$(\bar\omega, \bar\lambda) = (1 - \nu\gamma,\ \Phi^{-1}(\alpha))$, де
+$\bar\lambda = 1 - \sqrt{\varphi_1/(\alpha + \varphi_0)}$. Матриця Якобі в $(0, 0)$ діагональна з власними значеннями
+$\Phi(0) - \alpha < 0$ і $1/\nu - \gamma > 0$, тож це сідло. У внутрішній точці
+\[
+  J = \begin{pmatrix} 0 & \bar\omega\Phi'(\bar\lambda) \\ -\bar\lambda/\nu & 0 \end{pmatrix}, \qquad
+  s_{1,2} = \pm i\,\Omega_G, \quad \Omega_G = \sqrt{\bar\omega\,\Phi'(\bar\lambda)\,\bar\lambda/\nu};
+\]
+лінійний аналіз дає центр, а перший інтеграл (твердження~\ref{prop:goodwin-integral}) підтверджує, що навколо нього
+лежать замкнені орбіти. За базових параметрів $(\bar\omega, \bar\lambda) = (\knGoodwinOmega;\ \knGoodwinLambda)$,
+$\Omega_G = \knGoodwinFrequency$, а період малих коливань $2\pi/\Omega_G = \knGoodwinPeriod$ року.
+
+\paragraph{Внутрішня рівновага моделі Кіна.} Умови $\dot\omega = 0$, $\dot\lambda = 0$, $\dot d = 0$ при
+$\omega, \lambda > 0$ дають $\Phi(\bar\lambda) = \alpha$, $\kappa(\bar\pi) = \nu\gamma$ і
+$\nu\gamma - \bar\pi - (\alpha + \beta)\bar d = 0$, звідки
+\begin{equation}
+  \label{eq:interior}
+  \bar\pi = \frac{1}{\kappa_2}\ln\frac{\nu\gamma - \kappa_0}{\kappa_1}, \qquad
+  \bar d = \frac{\nu\gamma - \bar\pi}{\alpha + \beta}, \qquad
+  \bar\omega = 1 - \bar\pi - r\bar d, \qquad
+  \bar\lambda = 1 - \sqrt{\frac{\varphi_1}{\alpha + \varphi_0}}.
+\end{equation}
+Рівновага існує при $\nu\gamma > \kappa_0$ і економічно змістовна при $\bar\omega > 0$. За базових параметрів
+$E_1 = (\bar\omega, \bar\lambda, \bar d) = (\knEqOmega;\ \knEqLambda;\ \knEqDebt)$, $\bar\pi = \knEqPi$; це значення
+збігаються з \cite{GrasselliCostaLima2012}.
+
+\paragraph{Граничні рівноваги.} При $\omega = \lambda = 0$ умова $\dot d = 0$ перетворюється на рівняння
+\[
+  F(d) := d\,\Bigl[r - \frac{\kappa(1 - rd)}{\nu} + \delta\Bigr] + \kappa(1 - rd) - 1 = 0,
+\]
+яке за базових параметрів має два корені $d_0 = \knBoundaryLow$ і $d_0 = \knBoundaryHigh$ (знайдено сканування знаку на
+сітці з уточненням методом Брента). Рівноваги з $\omega = 0$, $\lambda > 0$ вимагають $\kappa(1 - rd) = \nu\gamma$
+одночасно з $F(d) = 0$, тобто виконання негенеричної рівності між параметрами \cite[рів.~(46)]{GrasselliCostaLima2012},
+яка за базових значень порушується. Рівноваги з $\lambda = 0$, $\omega > 0$ неможливі, бо тоді $\Phi(0) = \alpha$, а
+$\Phi(0) < \alpha$.
+
+\paragraph{Рівновага з нескінченним боргом.} У змінних~\eqref{eq:compact} точка $(\omega, \lambda, u) = (0, 0, 0)$, тобто
+$d = +\infty$, є рівновагою (лема~\ref{lem:compact}).
+
+\subsection{Лінеаризація і критерій Рауса--Гурвіца}
+\label{sec:routh-hurwitz}
+
+Позначимо $s = 1 - d/\nu$. Матриця Якобі системи~\eqref{eq:keen} у довільній точці:
+\[
+  J = \begin{pmatrix}
+    \Phi(\lambda) - \alpha & \omega\Phi'(\lambda) & 0 \\
+    -\lambda\kappa'(\pi)/\nu & \kappa(\pi)/\nu - \gamma & -r\lambda\kappa'(\pi)/\nu \\
+    1 - \kappa'(\pi)s & 0 & r + \delta - \kappa(\pi)/\nu - r\kappa'(\pi)s
+  \end{pmatrix}.
+\]
+У точці $E_1$ вона спрощується до
+\[
+  J(E_1) = \begin{pmatrix} 0 & K_0 & 0 \\ -K_1 & 0 & -rK_1 \\ K_2 & 0 & rK_2 - (\alpha + \beta) \end{pmatrix},
+  \quad
+  K_0 = \bar\omega\Phi'(\bar\lambda),\ K_1 = \frac{\bar\lambda\kappa'(\bar\pi)}{\nu},\ K_2 = 1 - \kappa'(\bar\pi)\Bigl(1 - \frac{\bar d}{\nu}\Bigr),
+\]
+де $\kappa'(\bar\pi) = \kappa_2(\nu\gamma - \kappa_0)$, а характеристичний многочлен
+\begin{equation}
+  \label{eq:charpoly}
+  p(s) = s^3 + \underbrace{[(\alpha + \beta) - rK_2]}_{a_1}s^2 + \underbrace{K_0K_1}_{a_2}s + \underbrace{K_0K_1(\alpha + \beta)}_{a_3}.
+\end{equation}
+
+\begin{theorem}
+\label{thm:stability}
+Нехай $r > 0$. Рівновага $E_1$ локально асимптотично стійка тоді й лише тоді, коли $K_2 < 0$, тобто
+\begin{equation}
+  \label{eq:stability}
+  \kappa'(\bar\pi)\Bigl(1 - \frac{\bar d}{\nu}\Bigr) > 1.
+\end{equation}
+При $K_2 > 0$ вона нестійка.
+\end{theorem}
+
+\begin{proof}
+За критерієм Рауса--Гурвіца всі корені кубічного многочлена мають від'ємні дійсні частини тоді й лише тоді, коли
+$a_1 > 0$, $a_3 > 0$ і $a_1a_2 > a_3$. Оскільки $K_0, K_1 > 0$, маємо $a_2, a_3 > 0$, а
+\[
+  a_1a_2 - a_3 = K_0K_1\bigl[(\alpha + \beta) - rK_2\bigr] - K_0K_1(\alpha + \beta) = -rK_0K_1K_2.
+\]
+Отже, умова $a_1a_2 > a_3$ рівносильна $K_2 < 0$, і тоді автоматично $a_1 > 0$. Якщо $K_2 > 0$, то $a_1a_2 < a_3$ і
+многочлен має корені з додатною дійсною частиною.
+\end{proof}
+
+Множник $1 - \bar d/\nu = 1 - D/K$~--- частка капіталу, профінансована власними коштами. Умова~\eqref{eq:stability}
+означає: рівновага стійка, поки добуток чутливості інвестицій до прибутку на частку власного капіталу перевищує
+одиницю. Ставка $r$ не входить в умову (при $r > 0$), хоча впливає на $\bar\omega$ і на розмір басейну притягання;
+випадок $r = 0$ виродний ($a_1a_2 = a_3$), і підсистема $(\omega, \lambda)$ стає консервативною.
+
+За базових параметрів $\kappa'(\bar\pi) = \knKappaPrimeBar$, $K_0 = \knKZero$, $K_1 = \knKOne$, $K_2 = \knKTwo$, тож
+добуток в~\eqref{eq:stability} дорівнює $\knStabilityProduct$, і $E_1$ стійка. Коефіцієнти~\eqref{eq:charpoly}:
+$a_1 = \knAOne$, $a_2 = \knATwo$, $a_3 = \knAThree$; власні значення
+$s_{1,2} = \knEigComplexRe \pm \knEigComplexIm\,i$, $s_3 = \knEigRealRoot$. Отже, $E_1$~--- стійкий фокус:
+коливання з періодом $\knDampedPeriod$ року, амплітуда яких зменшується вдвічі приблизно за $\knHalfLife$ року.
+
+\paragraph{Нульові власні значення.} Оскільки $\det J(E_1) = -a_3 = -K_0K_1(\alpha + \beta) \ne 0$, рівновага $E_1$
+ніколи не має нульового власного значення, тож біфуркації типу «сідло--вузол» для неї неможливі. У граничних точках
+$(0, 0, d_0)$ матриця Якобі нижньотрикутна з діагоналлю
+$\bigl(\Phi(0) - \alpha,\ \kappa(\pi_0)/\nu - \gamma,\ F'(d_0)\bigr)$, $\pi_0 = 1 - rd_0$. Нульове власне значення
+виникає лише при $F'(d_0) = 0$ (злиття двох коренів $F$) або при $\kappa(\pi_0) = \nu\gamma$; за базових параметрів
+жодна з умов не виконується.
+
+\paragraph{Граничні рівноваги.} Власні значення в $(0, 0, \knBoundaryLow)$ дорівнюють
+$\knBoundaryLowEigNeg$, $\knBoundaryLowEigMid$, $\knBoundaryLowEigPos$, а в $(0, 0, \knBoundaryHigh)$~---
+$\knBoundaryHighEigNeg$, $\knBoundaryHighEigMid$, $\knBoundaryHighEigPos$. Обидві точки~--- сідла, як і в
+\cite{GrasselliCostaLima2012}. Величезні за модулем власні значення в першій точці свідчать про жорсткість системи, яку
+враховуємо в розділі~\ref{sec:numerics}.
+
+\subsection{Стійкість кризової рівноваги та бістабільність}
+\label{sec:bad-equilibrium}
+
+У точці $(0, 0, 0)$ системи~\eqref{eq:compact} маємо $\kappa(1 - \omega - r/u) \to \kappa_0$, і матриця Якобі
+діагональна:
+\[
+  J(0, 0, 0) = \operatorname{diag}\Bigl(\Phi(0) - \alpha,\ \frac{\kappa_0}{\nu} - \gamma,\ \frac{\kappa_0}{\nu} - r - \delta\Bigr)
+  = \operatorname{diag}(\knBadEigOmega,\ \knBadEigLambda,\ \knBadEigDebt).
+\]
+Перші два значення від'ємні за побудовою, а третє від'ємне при
+\[
+  r > \frac{\kappa_0}{\nu} - \delta,
+\]
+тобто коли реальна ставка перевищує темп зростання економіки за нульової частки зарплат і нескінченного боргу
+\cite{GrasselliCostaLima2012}. За базових параметрів умова виконується, тож кризова рівновага локально стійка разом
+з $E_1$: модель \emph{бістабільна}, і доля економіки залежить від початкового стану.

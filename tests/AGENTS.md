@@ -10,6 +10,8 @@ pytest suite: reference values, invariants, solver accuracy, control checks.
 - `test_derivation.py` — SymPy derivation of Goodwin/Keen from the model identities and of the dimensionless form
 - `test_model.py` — similarity numbers, overflow cap, array support, original vs dimensionless trajectories
 - `test_invariants.py` — Goodwin first integral (SymPy + drift), domain invariance on the crisis path (LSODA, crisis at t ≈ 91.3), compactified system
+- `test_derivatives.py` — Φ/κ derivatives and analytic Jacobians vs finite differences
+- `test_reference_values.py` — every equilibrium/stability row of the plan's acceptance table
 - `test_results.py` — LaTeX number formatting and macro fragments
 
 ## Local Contracts
