@@ -46,3 +46,18 @@ def bad_equilibrium_eigenvalues(p: KeenParams) -> NDArray[np.float64]:
 def goodwin_frequency(p: KeenParams) -> float:
     omega_bar, lam_bar = goodwin_equilibrium(p)
     return math.sqrt(omega_bar * phillips_derivative(lam_bar, p) * lam_bar / p.nu)
+
+
+def oscillatory_eigenvector(jacobian: NDArray[np.float64]) -> tuple[complex, NDArray[np.complex128]]:
+    values, vectors = np.linalg.eig(jacobian)
+    index = int(np.argmax(values.imag))
+    q = vectors[:, index]
+    pivot = q[np.argmax(np.abs(q))]
+    q = q * (abs(pivot) / pivot)
+    return complex(values[index]), q / np.linalg.norm(q)
+
+
+def oscillatory_shock_direction(p: KeenParams) -> NDArray[np.float64]:
+    eq = interior_equilibrium(p)
+    _, q = oscillatory_eigenvector(keen_jacobian(0.0, np.array(eq.state), p))
+    return q.real / np.linalg.norm(q.real)

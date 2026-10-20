@@ -12,10 +12,11 @@ The `keen` Python package: model, analysis, solvers, continuation, control.
 - `model.py` — `debt_rate(ω, d)` (ḋ does not depend on λ), Phillips curve, investment function (exponent capped at `EXP_CAP`), Goodwin, Keen, dimensionless Keen and compactified (u = 1/d, extended to u = 0) right-hand sides, Goodwin first integral; functions accept floats and arrays (the compact RHS is scalar only)
 - `derivatives.py` — Φ and κ derivatives of any order, analytic Goodwin/Keen Jacobians (pass as `jac=` to Radau/BDF), central-difference `numerical_jacobian`
 - `equilibria.py` — Goodwin centre, interior equilibrium E₁ (closed form, `InteriorEquilibrium` DTO), boundary roots of F(d) by sign scan + brentq
-- `stability.py` — K₀, K₁, K₂ (`LinearizationCoefficients`), characteristic coefficients, Routh–Hurwitz, eigenvalues at E₁/boundary/bad equilibrium, Goodwin frequency
+- `stability.py` — K₀, K₁, K₂ (`LinearizationCoefficients`), characteristic coefficients, Routh–Hurwitz, eigenvalues at E₁/boundary/bad equilibrium, Goodwin frequency, `oscillatory_eigenvector` (unit norm, largest component real positive) and `oscillatory_shock_direction` = Re q/|Re q| (the shock direction that reproduces the plan's reference crisis times)
 - `solvers/dopri5.py` — own Dormand–Prince 5(4): `dopri5_step`, `dense_output`, adaptive `dopri5` (PI control, events via brentq on the dense output, t_eval, backward time, `is_valid` step rejection)
 - `solvers/wrappers.py` — `integrate` (own DOPRI5 or SciPy with the same `IntegrationResult`), events `debt_threshold`/`employment_guard`, `simulate_keen` (analytic Jacobian, domain rejection, raises if λ reaches the guard or the domain is left)
 - `solvers/schemas.py` — `Event` protocol, `IntegrationResult`
+- `control/feedback.py` — subsidy rule g = −k(λ − λ̄): RHS, analytic Jacobian, closed-loop coefficients, `critical_gain` (Routh–Hurwitz quadratic and a₁ > 0), `simulate_feedback`
 - `plotting.py` — Agg backend, shared style, `new_figure`, `save_figure` (pdf + png into `figures/`)
 - `phase.py` — crisis continuation in u = 1/d (`continue_in_compact_coordinates`), zero-level curves via contourpy for nullclines
 - `results.py` — `tex_number` (Ukrainian decimal comma) and `write_numbers` (per-script macro fragments in `results/numbers/`, merged into `results/numbers.tex`, duplicates rejected)

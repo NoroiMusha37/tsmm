@@ -13,6 +13,7 @@ One script per figure or table; `run_all.py` at the root runs every `scripts/*.p
 - `fig04_keen_crisis.py` — F4 crisis anatomy with continuation in u = 1/d
 - `fig05_nullclines.py` — F5 nullclines in the (ω, d) projection and 3D
 - `fig07_stiffness.py` — work–precision of DOPRI5/Radau/BDF/LSODA and Jacobian eigenvalues along the crisis path (≈ 80 s)
+- `fig10_feedback.py` — F10 feedback rule: κ₂ = 85 shock experiments and base-κ₂ rescue, k_crit, subsidy size
 - `tab02_equilibria.py` — equilibria, K₀–K₂, characteristic coefficients, eigenvalues, periods
 
 ## Local Contracts
