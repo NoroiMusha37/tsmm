@@ -103,7 +103,7 @@ Bachelor research project (NaUKMA, *Theory of Systems and Mathematical Modelling
 - `figures/AGENTS.md` — generated figures
 - `demo/AGENTS.md` — live defense demo
 
-Root-owned files: `README.md` (public overview, install/run), `CLAUDE.md` (Claude Code facts), `pyproject.toml` + `uv.lock` (deps, pytest config), `run_all.py` (regenerates results and figures), `.gitignore`.
+Root-owned files: `README.md` (public overview, install/run), `CLAUDE.md` (Claude Code facts), `pyproject.toml` + `uv.lock` (deps, pytest config), `.python-version` (uv interpreter pin, 3.13), `run_all.py` (regenerates results and figures), `.gitignore`.
 
 Planned folders (create a child AGENTS.md and add it here when each appears): `data/`.
 
