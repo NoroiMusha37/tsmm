@@ -1,6 +1,9 @@
 \documentclass[aspectratio=169]{beamer}
 
+\usetheme{default}
 \usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
 \usepackage{polyglossia}
 \setdefaultlanguage{ukrainian}
 \setotherlanguage{english}
@@ -21,6 +24,110 @@
 
 \begin{frame}
   \titlepage
+\end{frame}
+
+\begin{frame}{Мотивація: криза 2008 року і теза Мінскі}
+  \begin{itemize}
+    \item Тривала стабільність заохочує боргове фінансування
+    \item \alert{Стабільність дестабілізує}: борг накопичується до кризи
+    \item Ґудвін (1967) + приватний борг = модель Кіна (1995)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Модель}
+  \[
+    \dot\omega = \omega\bigl(\Phi(\lambda) - \alpha\bigr), \qquad
+    \dot\lambda = \lambda\Bigl(\frac{\kappa(\pi)}{\nu} - \alpha - \beta - \delta\Bigr), \qquad
+    \dot d = \kappa(\pi)\Bigl(1 - \frac{d}{\nu}\Bigr) - \pi + \delta d
+  \]
+  \[
+    \pi = 1 - \omega - rd, \qquad \Phi(\lambda) = \frac{\varphi_1}{(1 - \lambda)^2} - \varphi_0, \qquad
+    \kappa(\pi) = \kappa_0 + \kappa_1 e^{\kappa_2\pi}
+  \]
+  \begin{itemize}
+    \item $\omega$~--- частка зарплат, $\lambda$~--- зайнятість, $d$~--- борг / випуск
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Коректність і знерозмірення}
+  \begin{itemize}
+    \item Вісім критеріїв подібності замість одинадцяти параметрів
+    \item Розв'язки існують глобально, $\omega > 0$, $0 < \lambda < 1$ зберігаються
+    \item Дисипативності немає: борг може рости необмежено
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Рівноваги та стійкість}
+  \centering
+  \includegraphics[width=0.75\textwidth]{fig05_nullclines}
+  \begin{itemize}
+    \item $E_1 = (\knEqOmega;\ \knEqLambda;\ \knEqDebt)$ стійка $\Leftrightarrow K_2 < 0$ (Раус--Гурвіц)
+    \item Кризова рівновага $(0, 0, d = \infty)$ теж стійка: \alert{бістабільність}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Біфуркація Хопфа}
+  \begin{itemize}
+    \item $\kappa_2^* = \knHopfKappaTwo$: пара $\pm\knHopfFrequency\,i$, трансверсальність $\knHopfTransversality > 0$
+    \item Перша ляпуновська величина $l_1 = \knFirstLyapunov > 0$
+    \item \alert{Субкритична}: нестійкий цикл~--- межа «коридору стабільності»
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Методи: власний Дорманд--Прінс}
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig07_stiffness}
+  \begin{itemize}
+    \item Жорсткість лише переміжна: явний метод ефективніший за Radau і BDF
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Збіжність чи криза}
+  \centering
+  \includegraphics[height=0.72\textheight]{fig04_keen_crisis}
+  \begin{itemize}
+    \item Старт $(0{,}75;\ 0{,}70;\ 0{,}1)$: криза через $\knCrisisTime$ року
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Сідловий цикл і сепаратриса}
+  \centering
+  \includegraphics[width=0.8\textwidth]{fig06_separatrix}
+  \begin{itemize}
+    \item Мультиплікатори $\knCycleUnstableMultiplier$ і $\knCycleStableMultiplier$; критичний борг $d_0^* = \knBasinBoundaryDebt$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Біфуркаційна діаграма}
+  \centering
+  \includegraphics[height=0.7\textheight]{fig08_bifurcation}
+  \begin{itemize}
+    \item Цикл стискається до $E_1$ при $\kappa_2 \to \kappa_2^*$; стійких циклів немає
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Керування}
+  \begin{columns}
+    \begin{column}{0.55\textwidth}
+      \includegraphics[width=\textwidth]{fig11_optimal_control}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{itemize}
+        \item Зворотний зв'язок: $k_{\mathrm{crit}} = \knCriticalGain$
+        \item Понтрягін: списання боргу, $J^* = \knPmpCostBvp$ проти $\knPmpCostFree$
+        \item Списано $\knPmpRelief$ річного ВВП, далі економіка стабілізується сама
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Калібрування та висновки}
+  \begin{itemize}
+    \item США $\knCalStart$--$\knCalEnd$: $E_1$ стійка, але $\kappa_2^* = \knCalHopf$ (база: $\knHopfKappaTwo$)
+    \item Борг відтворено, рівень зарплат~--- ні
+    \item Модель бістабільна; коридор стабільності звужується з ростом боргу
+    \item Рятує лише достатньо рішуче керування
+  \end{itemize}
 \end{frame}
 
 \end{document}
