@@ -16,6 +16,8 @@ One script per figure or table; `run_all.py` at the root runs every `scripts/*.p
 - `fig07_stiffness.py` — work–precision of DOPRI5/Radau/BDF/LSODA and Jacobian eigenvalues along the crisis path (≈ 80 s)
 - `fig08_bifurcation.py` — F8 continuation, Hopf, cycle branch, brute-force regimes (≈ 2.5 min)
 - `fig10_feedback.py` — F10 feedback rule: κ₂ = 85 shock experiments and base-κ₂ rescue, k_crit, subsidy size
+- `fig11_optimal_control.py` — F11 PMP debt relief: sweep + BVP, J*, no-policy cost, path values, Hamiltonian grid check, random perturbations, post-T convergence (≈ 40 s)
+- `fig12_sensitivity.py` — F12 log-sensitivities of J* and total relief for r, κ₂, α, ν, c, a_d, ρ, T (≈ 3 min)
 - `tab03_hopf.py` — κ₂*, E₁ at κ₂*, ω₀, transversality, l₁, shock table ±Re q (≈ 1 min)
 - `tab02_equilibria.py` — equilibria, K₀–K₂, characteristic coefficients, eigenvalues, periods
 

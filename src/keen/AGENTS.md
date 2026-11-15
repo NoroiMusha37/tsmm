@@ -17,6 +17,8 @@ The `keen` Python package: model, analysis, solvers, continuation, control.
 - `solvers/wrappers.py` — `integrate` (own DOPRI5 or SciPy with the same `IntegrationResult`), events `debt_threshold` (d > 100) and `employment_guard` (1 − λ < 1e-6, i.e. wage explosion), generic `simulate` (both events are crises; `crisis_time` returns the first) and `simulate_keen`
 - `solvers/schemas.py` — `Event` protocol, `IntegrationResult`
 - `control/feedback.py` — subsidy rule g = −k(λ − λ̄): RHS, analytic Jacobian, closed-loop coefficients, `critical_gain` (Routh–Hurwitz quadratic and a₁ > 0), `simulate_feedback`
+- `control/schemas.py` — `OptimalControlProblem` (baseline T = 50, ρ = 0.03, a_d = 0.1, c = 10, s_T = 1, j_max = 0.3, x₀ = (0.9, 0.9, 3.0); optional fixed `target` (λ̄, d̄), default E₁ of `params`), `OptimalSolution` (state in (ω, λ, d)), `Sensitivity`
+- `control/optimal.py` — debt-relief PMP in y = (ln ω, logit λ, d): vectorized RHS, analytic Jacobian, costate equation, clipped j*, `forward_backward_sweep` (LSODA, relaxation 0.2), `solve_pmp_bvp` (`solve_bvp` from a sweep guess; direct guesses fail), `solve_optimal_control` (both, optional warm start), cost by forward quadrature, extremality checks, `log_sensitivities` (targets fixed at baseline, warm sweep tol 1e-4 + BVP)
 - `plotting.py` — Agg backend, shared style, `new_figure`, `save_figure` (pdf + png into `figures/`)
 - `derivatives.py` also holds `keen_second_derivatives`/`keen_third_derivatives` (Appendix A.3 tensors, checked against SymPy)
 - `phase.py` — crisis continuation in u = 1/d (`continue_in_compact_coordinates`), zero-level curves via contourpy for nullclines

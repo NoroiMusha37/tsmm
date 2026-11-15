@@ -12,6 +12,7 @@ pytest suite: reference values, invariants, solver accuracy, control checks.
 - `test_derivation.py` — SymPy derivation of Goodwin/Keen from the model identities and of the dimensionless form
 - `test_model.py` — similarity numbers, overflow cap, array support, original vs dimensionless trajectories
 - `test_feedback.py` — closed-loop polynomial (SymPy, numeric), Jacobian, k_crit = 0.000812, shock experiments at κ₂ = 85, base rescue with k = 0.2
+- `test_optimal_control.py` — transformed RHS vs chain rule, Jacobian and costate vs finite differences, j* minimizes H, no-policy cost 16.649, fixed sensitivity targets; slow: PMP reference values and extremality
 - `test_hopf.py` — derivative tensors vs SymPy, l₁ routine on the normal form, κ₂*, transversality, l₁ = 14.04, sign invariance, shock experiments (slow)
 - `test_invariants.py` — Goodwin first integral (SymPy + drift), domain invariance on the crisis path (LSODA, crisis at t ≈ 91.3), compactified system
 - `test_derivatives.py` — Φ/κ derivatives and analytic Jacobians vs finite differences
