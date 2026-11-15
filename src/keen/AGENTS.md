@@ -25,6 +25,7 @@ The `keen` Python package: model, analysis, solvers, continuation, control.
 - `phase.py` also: Poincaré map on λ = λ̄ (upward), `find_periodic_orbit` (Newton, FD 2x2 Jacobian), `monodromy`, Floquet multipliers, `stable_manifold` (backward integration), `classify`, `basin_boundary_debt` (bisection)
 - `continuation.py` — generic `pseudo_arclength`, E₁ branch in κ₂, Hopf location (a₁a₂ − a₃ sign change + brentq), saddle-cycle branch (secant predictor)
 - `bifurcation.py` — `local_extrema`, `amplitude_growth`, `brute_force_diagram` (`DiagramSample.regime`: decaying/growing/sustained/crisis)
+- `calibration.py` — readers for `data/` (PWT subset, BIS, FRED), `us_series` (`AnnualSeries`), `window_averages` (`MacroAverages`), `fitted_profit_share` (relative least squares of E₁'s ω, d on the window means), `calibrate` (GCL κ₀, κ₂ kept, κ₁ from κ(π̄) = νγ, Φ(0) = −0.04 and λ̄ = mean λ), `dominant_period` (detrended periodogram), `ukraine_diagnostics`
 - `results.py` — `tex_number` (Ukrainian decimal comma) and `write_numbers` (per-script macro fragments in `results/numbers/`, merged into `results/numbers.tex`, duplicates rejected)
 
 ## Local Contracts

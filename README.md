@@ -26,6 +26,7 @@ Base parameters follow Grasselli & Costa Lima (2012): α = 0.025, β = 0.02, δ 
 src/keen/      the keen package (parameters, model, analysis, solvers, control)
 tests/         pytest suite
 scripts/       one script per figure/table
+data/          observed US series for the calibration (sources in data/sources.md)
 run_all.py     runs every script in scripts/ to regenerate results/ and figures/
 results/       generated numbers (LaTeX macros)
 figures/       generated figures (pdf + png)

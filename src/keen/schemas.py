@@ -102,3 +102,45 @@ class DiagramSample(BaseModel):
         if self.amplitude_growth is None or self.amplitude_growth < 0.99:
             return "decaying"
         return "growing" if self.amplitude_growth > 1.01 else "sustained"
+
+
+class AnnualSeries(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    year: list[int]
+    omega: list[float]
+    lam: list[float]
+    d: list[float]
+    r: list[float]
+    output: list[float]
+    employment: list[float]
+    capital: list[float]
+    delta: list[float]
+
+
+class MacroAverages(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    start: int
+    end: int
+    alpha: float
+    beta: float
+    delta: float
+    nu: float
+    r: float
+    omega: float
+    lam: float
+    d: float
+
+
+class UkraineDiagnostics(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    first_year: int
+    last_year: int
+    labour_share_values: int
+    labour_share_constant_from: int
+    irr_lower_bound_years: int
+    output_change: float
+    employment_change: float
+    capital_change: float

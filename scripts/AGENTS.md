@@ -18,6 +18,7 @@ One script per figure or table; `run_all.py` at the root runs every `scripts/*.p
 - `fig10_feedback.py` — F10 feedback rule: κ₂ = 85 shock experiments and base-κ₂ rescue, k_crit, subsidy size
 - `fig11_optimal_control.py` — F11 PMP debt relief: sweep + BVP, J*, no-policy cost, path values, Hamiltonian grid check, random perturbations, post-T convergence (≈ 40 s)
 - `fig12_sensitivity.py` — F12 log-sensitivities of J* and total relief for r, κ₂, α, ν, c, a_d, ρ, T (≈ 3 min)
+- `fig13_calibration.py` — F13 US calibration 1960–2019: data vs calibrated E₁, stability, κ₂*, cycle period, outcome from the last observed state; writes `results/calibration.json`; Ukrainian data diagnostics
 - `tab03_hopf.py` — κ₂*, E₁ at κ₂*, ω₀, transversality, l₁, shock table ±Re q (≈ 1 min)
 - `tab02_equilibria.py` — equilibria, K₀–K₂, characteristic coefficients, eigenvalues, periods
 

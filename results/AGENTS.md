@@ -7,6 +7,7 @@ Generated numbers used by the report and slides. Everything here is written by `
 ## Ownership
 
 - `numbers/<script>.tex` — macro fragment written by one script via `keen.results.write_numbers`
+- `calibration.json` — calibrated parameters, window averages, stability summary and Ukrainian data diagnostics (written by `fig13_calibration.py`)
 - `numbers.tex` — all fragments merged; the file the report and slides `\input`
 
 ## Local Contracts

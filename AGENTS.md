@@ -102,9 +102,8 @@ Bachelor research project (NaUKMA, *Theory of Systems and Mathematical Modelling
 - `results/AGENTS.md` — generated numbers and LaTeX macros
 - `figures/AGENTS.md` — generated figures
 - `demo/AGENTS.md` — live defense demo
+- `data/AGENTS.md` — raw observed series for the calibration and their sources
 
 Root-owned files: `README.md` (public overview, install/run), `CLAUDE.md` (Claude Code facts), `pyproject.toml` + `uv.lock` (deps, pytest config), `.python-version` (uv interpreter pin, 3.13), `run_all.py` (regenerates results and figures), `.gitignore`.
-
-Planned folders (create a child AGENTS.md and add it here when each appears): `data/`.
 
 The repo holds only what the course deliverables need (code, tests, data, results, figures, demo, report and slides sources) plus these agent docs; everything else stays in `planning/` or is not written.
