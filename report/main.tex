@@ -1,4 +1,4 @@
-\documentclass[12pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{polyglossia}
@@ -10,11 +10,13 @@
 \newfontfamily\cyrillicfont{CMU Serif}
 \newfontfamily\cyrillicfontsf{CMU Sans Serif}
 \newfontfamily\cyrillicfonttt{CMU Typewriter Text}
-\usepackage[margin=2.5cm]{geometry}
+\usepackage[margin=2cm]{geometry}
 \usepackage{graphicx}
 \usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
 \addbibresource{refs.bib}
+\renewcommand*{\bibfont}{\small}
 \usepackage{hyperref}
+\setlength{\emergencystretch}{2em}
 
 \graphicspath{{figures/}{../figures/}}
 \InputIfFileExists{results/numbers.tex}{}{\InputIfFileExists{../results/numbers.tex}{}{}}

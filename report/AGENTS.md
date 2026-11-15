@@ -15,6 +15,8 @@ The 15–20 page Ukrainian LaTeX report.
 
 - XeLaTeX + polyglossia (Ukrainian) + CMU fonts; biblatex with biber
 - Compiled by the students on Overleaf (manual upload of `report/`, `figures/` and `results/numbers.tex`); never claim a compile or page count you have not seen
+- 11pt, 2 cm margins, bibliography in `\small`; the whole PDF (bibliography and appendices included) must stay within 20 pages; check with a local XeLaTeX build on macOS after every text change
+- F12 (sensitivity bars) is not in the report: the sensitivity table carries the same numbers; F12 is kept for the slides
 - Figures are found in `figures/` or `../figures/`; numbers come from `results/numbers.tex` macros, never typed by hand
 
 ## Work Guidance

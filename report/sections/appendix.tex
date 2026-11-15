@@ -48,3 +48,15 @@ $\kappa^{(n)} = \kappa^{(n)}(\pi) = \kappa_1\kappa_2^ne^{\kappa_2\pi}$, $\Phi^{(
   f_{3,\omega\omega\omega} = -\kappa'''s, \quad f_{3,\omega\omega d} = -r\kappa'''s - \frac{\kappa''}{\nu}, \quad
   f_{3,\omega dd} = -r^2\kappa'''s - \frac{2r\kappa''}{\nu}, \quad f_{3,ddd} = -r^3\kappa'''s - \frac{3r^2\kappa''}{\nu}.
 \end{gather*}
+
+\section{Репозиторій, відтворюваність і використані інструменти}
+\label{app:repository}
+\label{app:tools}
+
+Код, дані, тести, рисунки і вихідні тексти звіту розміщено у відкритому репозиторії
+\url{https://github.com/NoroiMusha37/tsmm} (Python~3.13, NumPy, SciPy, Matplotlib, SymPy, pydantic; середовище фіксує
+\texttt{uv.lock}). Команда \texttt{uv run python run\_all.py} генерує всі рисунки та файл \texttt{results/numbers.tex},
+з якого звіт бере кожне число; \texttt{uv run pytest} перевіряє еталонні значення, порядок збіжності інтегратора,
+аналітичні похідні та умови оптимальності; \texttt{uv run python demo/demo.py} запускає інтерактивну демонстрацію.
+Джерела даних наведено в \texttt{data/sources.md}. Під час написання коду та редагування тексту використовувався також
+асистент на основі великої мовної моделі; постановка задач, перевірка результатів і висновки належать авторам.

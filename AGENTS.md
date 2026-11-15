@@ -82,7 +82,7 @@ When the user requests a durable behavior change, record it here or in the relev
 - Commit messages: `[verb] rest of the message` (e.g. `[init] project`, `[add] some file`); never mention Claude in commits (no co-author trailer, no "Claude" in the message); keep messages short; doc-only tweaks go into the next real commit, not a separate one
 - Worktrees: merge the worktree branch into `main` locally, never push worktree branches, delete the worktree after a successful merge
 - Languages: report and slides in Ukrainian; no Ukrainian anywhere in code (identifiers, comments, docstrings, strings), `README.md` or agent docs; Ukrainian figure captions live in the LaTeX sources
-- LaTeX: not installed locally; write Overleaf-compatible sources, the students compile on Overleaf and report the log and page count
+- LaTeX: write Overleaf-compatible sources; the students compile on Overleaf; local XeLaTeX checks are possible only on the macOS machine (see `CLAUDE.md`)
 - No licence: no LICENSE file and no licence mention anywhere in the repo
 - Code: no comments; very short docstrings only on really complex functions and classes
 - Python: dependencies via `uv add`, commands via `uv run`; DTOs as pydantic models in the module's `schemas.py`; `__init__.py` files stay empty; full-path imports
