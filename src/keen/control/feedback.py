@@ -49,14 +49,18 @@ def closed_loop_coefficients(p: KeenParams, gain: float) -> tuple[float, float, 
 
 def critical_gain(p: KeenParams) -> float:
     c = linearization_coefficients(p)
+    if c.k2 <= 0.0:
+        return 0.0
     sigma = p.alpha + p.beta
     a = sigma * c.k1**2
     b = c.k1 * (sigma**2 - p.r * c.k2 * sigma + c.k0 * c.k1)
     free = -p.r * c.k2 * c.k0 * c.k1
-    discriminant = b * b - 4.0 * a * free
-    hurwitz = 0.0 if discriminant < 0.0 else max((-b + math.sqrt(discriminant)) / (2.0 * a), 0.0)
-    positive_trace = (p.r * c.k2 - sigma) / c.k1
-    return max(hurwitz, positive_trace, 0.0)
+    return (-b + math.sqrt(b * b - 4.0 * a * free)) / (2.0 * a)
+
+
+def approximate_critical_gain(p: KeenParams) -> float:
+    c = linearization_coefficients(p)
+    return max(p.r * c.k2 / c.k1, 0.0)
 
 
 def simulate_feedback(y0: ArrayLike, t_end: float, p: KeenParams, gain: float, **options: object) -> IntegrationResult:

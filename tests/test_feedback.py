@@ -2,7 +2,14 @@ import numpy as np
 import pytest
 import sympy as sp
 
-from keen.control.feedback import closed_loop_coefficients, critical_gain, feedback_jacobian, feedback_rhs, simulate_feedback
+from keen.control.feedback import (
+    approximate_critical_gain,
+    closed_loop_coefficients,
+    critical_gain,
+    feedback_jacobian,
+    feedback_rhs,
+    simulate_feedback,
+)
 from keen.derivatives import numerical_jacobian
 from keen.equilibria import employment_equilibrium, interior_equilibrium
 from keen.params import BASE
@@ -37,6 +44,11 @@ def test_critical_gain_reference() -> None:
     assert gain == pytest.approx(0.000812, abs=1e-5)
     assert not routh_hurwitz_cubic(*closed_loop_coefficients(UNSTABLE, 0.99 * gain))
     assert routh_hurwitz_cubic(*closed_loop_coefficients(UNSTABLE, 1.01 * gain))
+
+
+def test_approximate_critical_gain() -> None:
+    assert approximate_critical_gain(UNSTABLE) == pytest.approx(critical_gain(UNSTABLE), rel=2e-4)
+    assert approximate_critical_gain(BASE) == critical_gain(BASE) == 0.0
 
 
 @pytest.mark.parametrize("kappa2", [20.0, 60.0, 82.0, 100.0, 120.0])

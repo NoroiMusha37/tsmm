@@ -5,6 +5,8 @@ from keen.calibration import calibrate, dominant_period, fitted_profit_share, uk
 from keen.equilibria import interior_equilibrium
 from keen.model import investment, phillips
 from keen.params import BASE
+from keen.schemas import KeenParams
+from keen.stability import hopf_kappa2, hopf_margin_bound, linearization_coefficients, recalibrated_stability_threshold
 
 SERIES = us_series()
 AVERAGES = window_averages(SERIES, 1960, 2019)
@@ -40,6 +42,24 @@ def test_fitted_profit_share_minimizes_relative_misfit() -> None:
 
     best = fitted_profit_share(AVERAGES)
     assert misfit(best) < min(misfit(best - 1e-4), misfit(best + 1e-4))
+
+
+def refit(kappa2: float) -> KeenParams:
+    scale = PARAMS.nu * PARAMS.gamma - PARAMS.kappa0
+    return PARAMS.replace(kappa2=kappa2, kappa1=scale * np.exp(-kappa2 * interior_equilibrium(PARAMS).pi))
+
+
+def test_stability_of_the_refitted_equilibrium_depends_on_kappa2() -> None:
+    threshold = recalibrated_stability_threshold(PARAMS)
+    assert linearization_coefficients(refit(threshold)).k2 == pytest.approx(0.0, abs=1e-9)
+    assert linearization_coefficients(refit(0.99 * threshold)).k2 > 0.0 > linearization_coefficients(refit(1.01 * threshold)).k2
+
+
+def test_hopf_margin_stays_below_its_bound() -> None:
+    bound = hopf_margin_bound(PARAMS)
+    ratios = [hopf_kappa2(refit(k)) / k for k in (10.0, 20.0, 40.0, 1000.0)]
+    assert ratios == sorted(ratios) and ratios[-1] < bound
+    assert ratios[-1] == pytest.approx(bound, rel=1e-2)
 
 
 def test_dominant_period_recovers_a_sine() -> None:

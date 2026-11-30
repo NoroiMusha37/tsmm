@@ -34,8 +34,8 @@ $E_1 = (\bar\omega, \bar\lambda, \bar d) = (\knEqOmega;\ \knEqLambda;\ \knEqDebt
 \[
   F(d) := d\,\Bigl[r - \frac{\kappa(1 - rd)}{\nu} + \delta\Bigr] + \kappa(1 - rd) - 1 = 0,
 \]
-яке за базових параметрів має два корені $d_0 = \knBoundaryLow$ і $d_0 = \knBoundaryHigh$ (знайдено сканування знаку на
-сітці з уточненням методом Брента). Рівноваги з $\omega = 0$, $\lambda > 0$ вимагають $\kappa(1 - rd) = \nu\gamma$
+яке за базових параметрів має два корені $d_b^{(1)} = \knBoundaryLow$ і $d_b^{(2)} = \knBoundaryHigh$ (знайдено скануванням
+знака на сітці з уточненням методом Брента). Рівноваги з $\omega = 0$, $\lambda > 0$ вимагають $\kappa(1 - rd) = \nu\gamma$
 одночасно з $F(d) = 0$, тобто виконання негенеричної рівності між параметрами \cite[рів.~(46)]{GrasselliCostaLima2012},
 яка за базових значень порушується. Рівноваги з $\lambda = 0$, $\omega > 0$ неможливі, бо тоді $\Phi(0) = \alpha$, а
 $\Phi(0) < \alpha$.
@@ -46,12 +46,12 @@ $d = +\infty$, є рівновагою (лема~\ref{lem:compact}).
 \subsection{Лінеаризація і критерій Рауса--Гурвіца}
 \label{sec:routh-hurwitz}
 
-Позначимо $s = 1 - d/\nu$. Матриця Якобі системи~\eqref{eq:keen} у довільній точці:
+Позначимо $\eta = 1 - d/\nu$. Матриця Якобі системи~\eqref{eq:keen} у довільній точці:
 \[
   J = \begin{pmatrix}
     \Phi(\lambda) - \alpha & \omega\Phi'(\lambda) & 0 \\
     -\lambda\kappa'(\pi)/\nu & \kappa(\pi)/\nu - \gamma & -r\lambda\kappa'(\pi)/\nu \\
-    1 - \kappa'(\pi)s & 0 & r + \delta - \kappa(\pi)/\nu - r\kappa'(\pi)s
+    1 - \kappa'(\pi)\eta & 0 & r + \delta - \kappa(\pi)/\nu - r\kappa'(\pi)\eta
   \end{pmatrix}.
 \]
 У точці $E_1$ вона спрощується до
@@ -88,7 +88,7 @@ $a_1 > 0$, $a_3 > 0$ і $a_1a_2 > a_3$. Оскільки $K_0, K_1 > 0$, має�
 
 Множник $1 - \bar d/\nu = 1 - D/K$~--- частка капіталу, профінансована власними коштами. Умова~\eqref{eq:stability}
 означає: рівновага стійка, поки добуток чутливості інвестицій до прибутку на частку власного капіталу перевищує
-одиницю. Ставка $r$ не входить в умову (при $r > 0$), хоча впливає на $\bar\omega$ і на розмір басейну притягання;
+одиницю; у знерозміреній системі~\eqref{eq:dimensionless} це $\kappa'(\bar\pi)(1 - \bar x) > 1$, $\bar x = \bar d/\nu$. Ставка $r$ не входить в умову (при $r > 0$), хоча впливає на $\bar\omega$ і на розмір басейну притягання;
 випадок $r = 0$ виродний ($a_1a_2 = a_3$), і підсистема $(\omega, \lambda)$ стає консервативною.
 
 За базових параметрів $\kappa'(\bar\pi) = \knKappaPrimeBar$, $K_0 = \knKZero$, $K_1 = \knKOne$, $K_2 = \knKTwo$, тож
@@ -99,9 +99,9 @@ $s_{1,2} = \knEigComplexRe \pm \knEigComplexIm\,i$, $s_3 = \knEigRealRoot$. От
 
 \paragraph{Нульові власні значення.} Оскільки $\det J(E_1) = -a_3 = -K_0K_1(\alpha + \beta) \ne 0$, рівновага $E_1$
 ніколи не має нульового власного значення, тож біфуркації типу «сідло--вузол» для неї неможливі. У граничних точках
-$(0, 0, d_0)$ матриця Якобі нижньотрикутна з діагоналлю
-$\bigl(\Phi(0) - \alpha,\ \kappa(\pi_0)/\nu - \gamma,\ F'(d_0)\bigr)$, $\pi_0 = 1 - rd_0$. Нульове власне значення
-виникає лише при $F'(d_0) = 0$ (злиття двох коренів $F$) або при $\kappa(\pi_0) = \nu\gamma$; за базових параметрів
+$(0, 0, d_b)$ матриця Якобі нижньотрикутна з діагоналлю
+$\bigl(\Phi(0) - \alpha,\ \kappa(\pi_b)/\nu - \gamma,\ F'(d_b)\bigr)$, $\pi_b = 1 - rd_b$. Нульове власне значення
+виникає лише при $F'(d_b) = 0$ (злиття двох коренів $F$) або при $\kappa(\pi_b) = \nu\gamma$; за базових параметрів
 жодна з умов не виконується.
 
 \paragraph{Граничні рівноваги.} Власні значення в $(0, 0, \knBoundaryLow)$ дорівнюють
@@ -122,13 +122,14 @@ $\knBoundaryHighEigNeg$, $\knBoundaryHighEigMid$, $\knBoundaryHighEigPos$. Об�
 Нехай $A = \nu\gamma - \kappa_0 > 0$, $L = \ln(A/\kappa_1)$, $\sigma = \alpha + \beta$. Тоді $K_2 = 0$ тоді й лише тоді,
 коли
 \[
-  \kappa_2 = \kappa_2^* = \frac{L}{\nu\delta} - \frac{\sigma}{\delta A},
+  \kappa_2 = \kappa_2^* = \frac{L}{\nu\delta} - \frac{\sigma}{\delta A}
+    = \frac{1}{\bar\delta}\Bigl(L - \frac{\bar\gamma - \bar\delta}{A}\Bigr), \qquad A = \bar\gamma - \kappa_0,
 \]
-причому $E_1$ стійка при $\kappa_2 < \kappa_2^*$ і нестійка при $\kappa_2 > \kappa_2^*$. У точці $\kappa_2^*$ матриця
-$J(E_1)$ має пару суто уявних власних значень $\pm i\omega_0$, $\omega_0 = \sqrt{K_0K_1}$, і дійсне власне значення
+де другий вираз~--- через числа подібності, причому $E_1$ стійка при $\kappa_2 < \kappa_2^*$ і нестійка при $\kappa_2 > \kappa_2^*$. У точці $\kappa_2^*$ матриця
+$J(E_1)$ має пару суто уявних власних значень $\pm i\Omega_0$, $\Omega_0 = \sqrt{K_0K_1}$, і дійсне власне значення
 $-\sigma < 0$, а умова трансверсальності виконується:
 \[
-  \frac{d\,\mathrm{Re}\,s}{d\kappa_2}\Big|_{\kappa_2^*} = \frac{\omega_0^2}{2(\omega_0^2 + \sigma^2)}\cdot\frac{rA\delta}{\sigma} > 0.
+  \frac{d\,\mathrm{Re}\,s}{d\kappa_2}\Big|_{\kappa_2^*} = \frac{\Omega_0^2}{2(\Omega_0^2 + \sigma^2)}\cdot\frac{rA\delta}{\sigma} > 0.
 \]
 \end{proposition}
 
@@ -141,7 +142,7 @@ $\kappa'(\bar\pi) = \kappa_2 A$, тому
 лінійна зростаюча функція $\kappa_2$, що обертається в нуль при $\kappa_2^*$. За теоремою~\ref{thm:stability} звідси
 випливає зміна стійкості. При $K_2 = 0$ маємо $a_1 = \sigma$, $a_3 = \sigma a_2$, і
 $p(s) = (s + \sigma)(s^2 + K_0K_1)$. Диференціюючи $p(s; \kappa_2) = 0$ неявно, отримуємо
-$ds/d\kappa_2 = -(a_1's^2 + a_2's + a_3')/p'(s)$. Оскільки $a_3' = \sigma a_2'$, внесок $a_2'$ при $s = i\omega_0$
+$ds/d\kappa_2 = -(a_1's^2 + a_2's + a_3')/p'(s)$. Оскільки $a_3' = \sigma a_2'$, внесок $a_2'$ при $s = i\Omega_0$
 суто уявний, а внесок $a_1' = -rK_2' = -rA\delta/\sigma$ дає наведену дійсну частину.
 \end{proof}
 
@@ -156,18 +157,18 @@ $d\,\mathrm{Re}\,s/d\kappa_2 = \knHopfTransversality > 0$ (аналітична 
 \subsection{Перша ляпуновська величина}
 \label{sec:lyapunov-coefficient}
 
-Тип біфуркації визначає знак першої ляпуновської величини \cite{Kuznetsov2004}. Нехай $A = J(E_1)$ при $\kappa_2^*$,
-$Aq = i\omega_0q$, $A^{\mathsf T}p = -i\omega_0p$, $\langle q, q\rangle = \langle p, q\rangle = 1$, де
+Тип біфуркації визначає знак першої ляпуновської величини \cite{Kuznetsov2004}. Нехай $J_0 = J(E_1)$ при $\kappa_2^*$,
+$J_0q = i\Omega_0q$, $J_0^{\mathsf T}p = -i\Omega_0p$, $\langle q, q\rangle = \langle p, q\rangle = 1$, де
 $\langle x, y\rangle = \bar x^{\mathsf T}y$, а $B$ і $C$~--- полілінійні форми з другими і третіми похідними поля:
 $B_i(x, y) = \sum_{j,k}\partial^2f_i/\partial x_j\partial x_k\,x_jy_k$,
 $C_i(x, y, z) = \sum_{j,k,m}\partial^3f_i/\partial x_j\partial x_k\partial x_m\,x_jy_kz_m$. Тоді
 \[
-  l_1 = \frac{1}{2\omega_0}\,\mathrm{Re}\Bigl[\langle p, C(q, q, \bar q)\rangle - 2\langle p, B(q, A^{-1}B(q, \bar q))\rangle
-        + \langle p, B(\bar q, (2i\omega_0I - A)^{-1}B(q, q))\rangle\Bigr].
+  l_1 = \frac{1}{2\Omega_0}\,\mathrm{Re}\Bigl[\langle p, C(q, q, \bar q)\rangle - 2\langle p, B(q, J_0^{-1}B(q, \bar q))\rangle
+        + \langle p, B(\bar q, (2i\Omega_0I - J_0)^{-1}B(q, q))\rangle\Bigr].
 \]
 Другі та треті похідні поля обчислено аналітично (додаток~\ref{app:derivatives}) і перевірено символьно, а реалізацію формули~--- на
-нормальній формі $\dot x = -\omega_0y + ax(x^2 + y^2)$, $\dot y = \omega_0x + ay(x^2 + y^2)$, $\dot z = -z$, для якої
-$l_1 = 2a/\omega_0$. Для моделі Кіна в координатах $(\omega, \lambda, d)$ з указаним нормуванням
+нормальній формі $\dot x = -\Omega_0y + \chi x(x^2 + y^2)$, $\dot y = \Omega_0x + \chi y(x^2 + y^2)$, $\dot z = -z$, для якої
+$l_1 = 2\chi/\Omega_0$. Для моделі Кіна в координатах $(\omega, \lambda, d)$ з указаним нормуванням
 \[
   l_1 = \knFirstLyapunov > 0.
 \]
@@ -177,7 +178,8 @@ $l_1 = 2a/\omega_0$. Для моделі Кіна в координатах $(\o
 $\kappa_2 > \kappa_2^*$ малих стійких циклів немає.
 
 Чисельна перевірка підтверджує висновок (табл.~\ref{tab:hopf-shocks}). Збурюємо $E_1$ вздовж $\pm\mathrm{Re}\,q$
-(одиничний вектор, майже паралельний осі $\lambda$) і інтегруємо $\knShockHorizon$ років. При
+(окремо нормованого до одиниці; фазу $q$ обрано так, що $q_\lambda > 0$, тому при $\kappa_2^*$ цей вектор паралельний осі
+$\lambda$, а поблизу~--- майже паралельний) і інтегруємо $\knShockHorizon$ років. При
 $\kappa_2 = \knShockSevenEightKappa$ малий поштовх в один бік згасає, а в інший уже веде до кризи: межа басейну~---
 нестійкий цикл~--- проходить на відстані порядку $10^{-2}$ від рівноваги і несиметрична. При
 $\kappa_2 = \knShockEightOneKappa$, ближче до $\kappa_2^*$, згасають лише менші поштовхи, а при
@@ -188,12 +190,12 @@ $\kappa_2 = \knShockEightFiveKappa > \kappa_2^*$ будь-який поштов�
 
 \begin{table}[ht]
   \centering
-  \caption{Момент кризи (роки) після поштовху $\pm a\,\mathrm{Re}\,q$ від $E_1$; «---» означає відсутність кризи за
+  \caption{Момент кризи (роки) після поштовху $\pm\zeta\,\mathrm{Re}\,q$ від $E_1$; «---» означає відсутність кризи за
   $\knShockHorizon$ років}
   \label{tab:hopf-shocks}
   \begin{tabular}{cccc}
     \hline
-    $\kappa_2$ & $a$ & $+a\,\mathrm{Re}\,q$ & $-a\,\mathrm{Re}\,q$ \\
+    $\kappa_2$ & $\zeta$ & $+\zeta\,\mathrm{Re}\,q$ & $-\zeta\,\mathrm{Re}\,q$ \\
     \hline
     $\knShockSevenEightKappa$ & $\knShockSevenEightSmall$ & $\knShockSevenEightSmallPlus$ & $\knShockSevenEightSmallMinus$ \\
     $\knShockSevenEightKappa$ & $\knShockSevenEightLarge$ & $\knShockSevenEightLargePlus$ & $\knShockSevenEightLargeMinus$ \\
@@ -207,8 +209,8 @@ $\kappa_2 = \knShockEightFiveKappa > \kappa_2^*$ будь-який поштов�
 
 Для порівняння, у \cite{AlbarranGarcia2026} з обмеженою функцією інвестицій
 $\kappa(\pi) = \kappa_0 + \kappa_1\arctan(\kappa_2\pi + \kappa_3)$ біфуркацію Хопфа названо «узгодженою із
-суперкритичною» на основі чисельних експериментів, а обчислення $l_1$ відкладено. Знак $l_1$ визначається похідними
-$\kappa''$ і $\kappa'''$ у точці $\bar\pi$, тож тип біфуркації залежить від форми функції інвестицій. Для
+суперкритичною» на основі чисельних експериментів, а обчислення $l_1$ відкладено. Знак $l_1$ залежить, зокрема,
+від $\kappa''$ і $\kappa'''$ у точці $\bar\pi$, тож тип біфуркації залежить від форми функції інвестицій. Для
 експоненційної $\kappa$ ми встановили його аналітично: біфуркація субкритична.
 
 \subsection{Стійкість кризової рівноваги та бістабільність}

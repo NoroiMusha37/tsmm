@@ -69,6 +69,16 @@ def hopf_kappa2(p: KeenParams) -> float:
     return math.log(a / p.kappa1) / (p.nu * p.delta) - (p.alpha + p.beta) / (p.delta * a)
 
 
+def recalibrated_stability_threshold(p: KeenParams) -> float:
+    """Smallest stable kappa2 when kappa1 is refitted so that the equilibrium profit share stays fixed."""
+    eq = interior_equilibrium(p)
+    return 1.0 / ((p.nu * p.gamma - p.kappa0) * (1.0 - eq.d / p.nu))
+
+
+def hopf_margin_bound(p: KeenParams) -> float:
+    return interior_equilibrium(p).pi / (p.nu * p.delta)
+
+
 def hopf_transversality(p: KeenParams) -> float:
     at_hopf = p.replace(kappa2=hopf_kappa2(p))
     c = linearization_coefficients(at_hopf)

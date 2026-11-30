@@ -5,7 +5,7 @@ from keen.bifurcation import amplitude_growth, brute_force_diagram, local_extrem
 from keen.continuation import cycle_branch, equilibrium_branch, locate_hopf, pseudo_arclength
 from keen.equilibria import interior_equilibrium
 from keen.params import BASE
-from keen.phase import basin_boundary_debt, find_periodic_orbit, poincare_map
+from keen.phase import basin_boundary_debt, find_periodic_orbit, poincare_jacobian, poincare_map
 from keen.stability import hopf_kappa2
 
 CYCLE_GUESS = (0.68678, 2.0612)
@@ -28,6 +28,19 @@ def test_saddle_cycle_is_fixed_point_of_poincare_map(saddle_cycle) -> None:
     image, period = poincare_map(np.array([saddle_cycle.omega, saddle_cycle.d]), BASE)
     np.testing.assert_allclose(image, [saddle_cycle.omega, saddle_cycle.d], atol=1e-8)
     assert period == pytest.approx(saddle_cycle.period, rel=1e-8)
+
+
+def test_poincare_jacobian_off_the_orbit() -> None:
+    point, h = np.array([0.70, 2.10]), 1e-5
+    image, period = poincare_map(point, BASE)
+    columns = [(poincare_map(point + h * e, BASE)[0] - poincare_map(point - h * e, BASE)[0]) / (2.0 * h) for e in np.eye(2)]
+    np.testing.assert_allclose(poincare_jacobian(point, image, period, BASE), np.column_stack(columns), rtol=1e-4, atol=1e-5)
+
+
+def test_poincare_jacobian_has_floquet_multipliers(saddle_cycle) -> None:
+    point = np.array([saddle_cycle.omega, saddle_cycle.d])
+    values = np.linalg.eigvals(poincare_jacobian(point, point, saddle_cycle.period, BASE))
+    np.testing.assert_allclose(np.sort(values.real)[::-1], saddle_cycle.multipliers, rtol=1e-6)
 
 
 def test_multipliers_match_divergence(saddle_cycle) -> None:

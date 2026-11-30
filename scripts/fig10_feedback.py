@@ -1,6 +1,6 @@
 import numpy as np
 
-from keen.control.feedback import critical_gain, simulate_feedback
+from keen.control.feedback import approximate_critical_gain, critical_gain, simulate_feedback
 from keen.equilibria import employment_equilibrium, interior_equilibrium
 from keen.params import BASE
 from keen.plotting import new_figure, save_figure
@@ -47,6 +47,8 @@ def main() -> None:
             "UnstableKappaTwo": tex_number(UNSTABLE_KAPPA2, 2),
             "Shock": tex_number(SHOCK, 1),
             "CriticalGain": tex_number(gain, 3),
+            "CriticalGainPrecise": tex_number(gain, 5),
+            "CriticalGainApprox": tex_number(approximate_critical_gain(unstable), 5),
             "FeedbackCrisisNoPolicy": tex_number(float(runs[0.0].t_events[0][0]), 3),
             "FeedbackCrisisWeak": tex_number(float(runs[2.0].t_events[0][0]), 3),
             "BaseGain": tex_number(BASE_GAIN, 1),

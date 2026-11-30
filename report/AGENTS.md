@@ -19,6 +19,10 @@ The 15–20 page Ukrainian LaTeX report.
 - F12 (sensitivity bars) is not in the report: the sensitivity table carries the same numbers; F12 is kept for the slides
 - Figures are found in `figures/` or `../figures/`; numbers come from `results/numbers.tex` macros, never typed by hand
 
+- Cyrillic font families need `Ligatures=TeX` (else `--` prints literally); the English abstract switches the decimal comma to a point via `\mathcode`
+- Reserved symbols: η = 1 − d/ν, s is the characteristic variable, A = νγ − κ₀, J₀ = J(E₁) at κ₂*, Ω₀ is the Hopf frequency, d_b are the roots of F, M(t) is the monodromy matrix, Φ is the Phillips curve, f̃ is the RHS in control coordinates
+- Nouns next to count macros (years, iterations, nodes) agree with the current value; recheck them when `results/numbers.tex` changes
+
 ## Work Guidance
 
 ## Verification

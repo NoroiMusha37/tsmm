@@ -5,11 +5,18 @@ import numpy as np
 
 from keen.calibration import calibrate, dominant_period, fitted_profit_share, ukraine_diagnostics, us_series, window_averages
 from keen.equilibria import interior_equilibrium
+from keen.params import BASE
 from keen.phase import classify
 from keen.plotting import new_figure, save_figure
 from keen.results import RESULTS_DIR, tex_number, write_numbers
 from keen.solvers.wrappers import crisis_time, simulate_keen
-from keen.stability import hopf_kappa2, interior_eigenvalues, linearization_coefficients
+from keen.stability import (
+    hopf_kappa2,
+    hopf_margin_bound,
+    interior_eigenvalues,
+    linearization_coefficients,
+    recalibrated_stability_threshold,
+)
 
 WINDOW = (1960, 2019)
 HORIZON = 60.0
@@ -99,6 +106,9 @@ def main() -> None:
             "CalHalfLife": tex_number(np.log(2.0) / abs(oscillatory.real), 2),
             "CalHopf": tex_number(hopf_kappa2(params), 3),
             "CalHopfRatio": tex_number(hopf_kappa2(params) / params.kappa2, 2),
+            "CalStabilityKappaTwo": tex_number(recalibrated_stability_threshold(params), 2),
+            "CalHopfRatioBound": tex_number(hopf_margin_bound(params), 3),
+            "BaseHopfRatioBound": tex_number(hopf_margin_bound(BASE), 3),
             "CalDebtForOmega": tex_number((avg.omega - 1.0 + params.nu * params.gamma) / (avg.alpha + avg.beta - avg.r), 2),
             "CalDataPeriod": tex_number(data_period, 2),
             "CalLastYear": str(year[-1]),

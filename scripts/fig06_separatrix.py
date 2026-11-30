@@ -57,7 +57,7 @@ def main() -> None:
             "CycleLambdaMax": tex_number(orbit.lam_range[1], 3),
             "CycleDebtMin": tex_number(orbit.d_range[0], 3),
             "CycleDebtMax": tex_number(orbit.d_range[1], 3),
-            "CycleUnstableMultiplier": tex_number(orbit.multipliers[0], 3),
+            "CycleUnstableMultiplier": tex_number(orbit.multipliers[0], 5),
             "CycleStableMultiplier": tex_number(orbit.multipliers[1], 3),
             "CycleUnstableExponent": tex_number(np.log(orbit.multipliers[0]) / orbit.period, 3),
             "BasinBoundaryDebt": tex_number(boundary, 6),

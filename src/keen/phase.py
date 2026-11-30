@@ -63,18 +63,24 @@ def monodromy(start: Vector, period: float, p: KeenParams) -> NDArray[np.float64
     return result.y[3:, -1].reshape(3, 3)
 
 
-def find_periodic_orbit(
-    guess: ArrayLike, p: KeenParams, *, tol: float = 1e-10, max_iter: int = 30, h: float = 1e-7
-) -> PeriodicOrbit:
-    """Newton iteration on the Poincaré map with a finite-difference 2x2 Jacobian."""
+def poincare_jacobian(point: Vector, image: Vector, period: float, p: KeenParams) -> NDArray[np.float64]:
+    """Monodromy projected along the flow at the image point onto the section lambda = lambda_bar."""
+    lam_bar = employment_equilibrium(p)
+    phi = monodromy(np.array([point[0], lam_bar, point[1]]), period, p)
+    flow = keen_rhs(0.0, np.array([image[0], lam_bar, image[1]]), p)
+    projected = phi - np.outer(flow, phi[1]) / flow[1]
+    return projected[np.ix_([0, 2], [0, 2])]
+
+
+def find_periodic_orbit(guess: ArrayLike, p: KeenParams, *, tol: float = 1e-10, max_iter: int = 30) -> PeriodicOrbit:
+    """Newton iteration on the Poincaré map with its Jacobian from the variational equation."""
     x = np.asarray(guess, dtype=float)
     for _ in range(max_iter):
         image, period = poincare_map(x, p)
         residual = image - x
         if np.linalg.norm(residual) < tol:
             break
-        columns = [(poincare_map(x + h * e, p)[0] - image) / h for e in np.eye(2)]
-        x = x - np.linalg.solve(np.column_stack(columns) - np.eye(2), residual)
+        x = x - np.linalg.solve(poincare_jacobian(x, image, period, p) - np.eye(2), residual)
     else:
         raise RuntimeError("Newton iteration for the periodic orbit did not converge")
     return describe_orbit(x, period, p)

@@ -30,10 +30,10 @@ $\omega = 0$ і $\lambda = 0$ інваріантні.
 \end{lemma}
 
 \begin{proof}
-Рівняння для $\omega$ і $\lambda$ мають вигляд $\dot\omega = \omega\,g_1$, $\dot\lambda = \lambda\,g_2$ з неперервними
-вздовж розв'язку $g_1, g_2$, тому
+Рівняння для $\omega$ і $\lambda$ мають вигляд $\dot\omega = \omega\,\psi_1$, $\dot\lambda = \lambda\,\psi_2$ з
+неперервними вздовж розв'язку $\psi_1, \psi_2$, тому
 \[
-  \omega(t) = \omega(0)\exp\int_0^t g_1\,ds > 0, \qquad \lambda(t) = \lambda(0)\exp\int_0^t g_2\,ds > 0.
+  \omega(t) = \omega(0)\exp\int_0^t \psi_1\,ds > 0, \qquad \lambda(t) = \lambda(0)\exp\int_0^t \psi_2\,ds > 0.
 \]
 Якщо $\omega(0) = 0$, то $\omega \equiv 0$ є розв'язком, і за єдиністю інших немає; так само для $\lambda$.
 \end{proof}
@@ -52,18 +52,19 @@ $\omega = 0$ і $\lambda = 0$ інваріантні.
 \begin{proof}
 1. Для $d < 0$ маємо $1 - d/\nu > 1$ і $\kappa \ge \kappa_0$, тож, враховуючи $\omega > 0$,
 \[
-  \dot d \ge \kappa_0\Bigl(1 - \frac{d}{\nu}\Bigr) - 1 + \omega + (r + \delta)d \ge A + B d, \qquad
-  A = \kappa_0 - 1, \quad B = r + \delta - \kappa_0/\nu.
+  \dot d \ge \kappa_0\Bigl(1 - \frac{d}{\nu}\Bigr) - 1 + \omega + (r + \delta)d \ge A_0 + B_0d, \qquad
+  A_0 = \kappa_0 - 1, \quad B_0 = r + \delta - \kappa_0/\nu.
 \]
-Отже, поки $d < 0$, величина $|d|$ задовольняє $\tfrac{d}{dt}|d| \le |A| + |B|\,|d|$, і за лемою Ґронуолла
-$|d(t)| \le (|d(0)| + |A|T^*)\,e^{|B|T^*}$. Тому $d \ge d_{\min} := -(|d(0)| + |A|T^*)\,e^{|B|T^*}$ на $[0, T^*)$.
+Отже, поки $d < 0$, величина $|d|$ задовольняє $\tfrac{d}{dt}|d| \le |A_0| + |B_0|\,|d|$, і за лемою Ґронуолла
+$|d(t)| \le (|d(0)| + |A_0|T^*)\,e^{|B_0|T^*}$. Тому $d \ge d_{\min} := -(|d(0)| + |A_0|T^*)\,e^{|B_0|T^*}$ на
+$[0, T^*)$.
 
 2. Оскільки $\Phi \ge \Phi(0)$ і $\kappa \ge \kappa_0$, маємо
 $\dot\omega/\omega \ge \Phi(0) - \alpha$ і $\dot\lambda/\lambda \ge \kappa_0/\nu - \gamma$; інтегрування дає
 $\omega \ge \omega(0)e^{(\Phi(0) - \alpha)T^*} =: \omega_{\min}$ і аналогічно $\lambda_{\min}$.
 
 3. З пункту 1 $\pi = 1 - \omega - rd \le 1 + r|d_{\min}| =: \pi_{\max}$, тож $\kappa \le \kappa(\pi_{\max})$ і
-$\dot\lambda/\lambda \le c := \max\{\kappa(\pi_{\max})/\nu - \gamma, 0\}$. Крім того, $\lambda$ може зростати лише
+$\dot\lambda/\lambda \le m := \max\{\kappa(\pi_{\max})/\nu - \gamma, 0\}$. Крім того, $\lambda$ може зростати лише
 коли $\pi > \bar\pi$, тобто коли $\omega < \Omega := 1 + r|d_{\min}| - \bar\pi$. Візьмемо $\varepsilon \in (0, 1 -
 \lambda(0))$ настільки малим, що $M_\varepsilon := \Phi(1 - \varepsilon) - \alpha > 0$. Поки $\lambda \ge 1 -
 \varepsilon$, частка $\omega$ зростає зі швидкістю $\dot\omega/\omega \ge M_\varepsilon$, тож після входу в смугу
@@ -71,11 +72,11 @@ $\lambda \ge 1 - \varepsilon$ не пізніше ніж через
 $\tau_\varepsilon = \max\{\ln(\Omega/\omega_{\min}), 0\}/M_\varepsilon$ виконується $\omega \ge \Omega$, і далі
 в смузі $\dot\lambda \le 0$. Тому за одне перебування в смузі
 \[
-  \lambda \le (1 - \varepsilon)e^{c\tau_\varepsilon}.
+  \lambda \le (1 - \varepsilon)e^{m\tau_\varepsilon}.
 \]
 Оскільки $M_\varepsilon \ge \varphi_1/\varepsilon^2 - \varphi_0 - \alpha$, маємо $\tau_\varepsilon = O(\varepsilon^2)$,
 а $-\ln(1 - \varepsilon) \ge \varepsilon$; отже, для малого $\varepsilon$ права частина менша за $1$. Звідси
-$\lambda \le \lambda^* := \max\{1 - \varepsilon, (1 - \varepsilon)e^{c\tau_\varepsilon}\} < 1$.
+$\lambda \le \lambda^* := (1 - \varepsilon)e^{m\tau_\varepsilon} < 1$ (поза смугою $\lambda < 1 - \varepsilon \le \lambda^*$).
 
 4. З пункту 3 $\dot\omega/\omega \le \Phi(\lambda^*) - \alpha$, тож $\omega$ обмежене зверху числом $\omega_{\max}$. Для
 $d \ge 0$ маємо $-\kappa d/\nu \le -\kappa_0 d/\nu$, тому

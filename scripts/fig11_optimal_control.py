@@ -69,6 +69,8 @@ def main() -> None:
     for name, time in CHECK_TIMES.items():
         values[f"PmpControl{name}"] = tex_number(float(np.interp(time, optimum.t, optimum.control)), 3)
         values[f"PmpDebt{name}"] = tex_number(float(np.interp(time, optimum.t, optimum.state[2])), 3)
+    if not 0.0 < optimum.control.min() <= optimum.control.max() < problem.j_max:
+        raise RuntimeError("control bounds became active; update the report text")
     if classify(optimum.state[:, -1], BASE) != "equilibrium":
         raise RuntimeError("uncontrolled continuation after T does not converge to the good equilibrium")
     write_numbers("fig11_optimal_control", values)
