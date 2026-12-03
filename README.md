@@ -62,5 +62,4 @@ with `figures/` and `results/numbers.tex`.
   Minsky Debt.* arXiv:2603.29178.
 - S. Keen (1995). *Finance and economic breakdown: modeling Minsky's "financial instability hypothesis".* Journal of
   Post Keynesian Economics 17(4).
-- R. M. Goodwin (1967). *A growth cycle.*
 

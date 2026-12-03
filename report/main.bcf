@@ -2376,33 +2376,28 @@
     <bcf:citekey order="1" intorder="1">Keen1995</bcf:citekey>
     <bcf:citekey order="1" intorder="2">CostaLimaEtAl2014</bcf:citekey>
     <bcf:citekey order="2" intorder="1">Keen1995</bcf:citekey>
-    <bcf:citekey order="3" intorder="1">Goodwin1967</bcf:citekey>
-    <bcf:citekey order="4" intorder="1">GrasselliCostaLima2012</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">Goodwin1967</bcf:citekey>
-    <bcf:citekey order="5" intorder="2">Keen1995</bcf:citekey>
-    <bcf:citekey order="5" intorder="3">GrasselliCostaLima2012</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">Keen1995</bcf:citekey>
-    <bcf:citekey order="6" intorder="2">GrasselliCostaLima2012</bcf:citekey>
-    <bcf:citekey order="7" intorder="1">Goodwin1967</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">GrasselliCostaLima2012</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">Keen1995</bcf:citekey>
+    <bcf:citekey order="4" intorder="2">GrasselliCostaLima2012</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">Keen1995</bcf:citekey>
+    <bcf:citekey order="5" intorder="2">GrasselliCostaLima2012</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">GrasselliCostaLima2012</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">GrasselliCostaLima2012</bcf:citekey>
     <bcf:citekey order="8" intorder="1">GrasselliCostaLima2012</bcf:citekey>
     <bcf:citekey order="9" intorder="1">GrasselliCostaLima2012</bcf:citekey>
     <bcf:citekey order="10" intorder="1">GrasselliCostaLima2012</bcf:citekey>
-    <bcf:citekey order="11" intorder="1">GrasselliCostaLima2012</bcf:citekey>
-    <bcf:citekey order="12" intorder="1">GrasselliCostaLima2012</bcf:citekey>
-    <bcf:citekey order="13" intorder="1">Kuznetsov2004</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">Keen1995</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">AlbarranGarcia2026</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">GrasselliCostaLima2012</bcf:citekey>
     <bcf:citekey order="14" intorder="1">Keen1995</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">AlbarranGarcia2026</bcf:citekey>
-    <bcf:citekey order="16" intorder="1">GrasselliCostaLima2012</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">Keen1995</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">LenhartWorkman2007</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">CostaLimaEtAl2014</bcf:citekey>
-    <bcf:citekey order="20" intorder="1">PWT110</bcf:citekey>
-    <bcf:citekey order="21" intorder="1">BISCredit</bcf:citekey>
-    <bcf:citekey order="22" intorder="1">FRED</bcf:citekey>
-    <bcf:citekey order="23" intorder="1">GrasselliNguyenHuu2015</bcf:citekey>
-    <bcf:citekey order="24" intorder="1">GrasselliCostaLima2012</bcf:citekey>
-    <bcf:citekey order="24" intorder="2">GrasselliNguyenHuu2015</bcf:citekey>
-    <bcf:citekey order="25" intorder="1">CostaLimaEtAl2014</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">CostaLimaEtAl2014</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">PWT110</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">BISCredit</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">FRED</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">GrasselliNguyenHuu2015</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">GrasselliCostaLima2012</bcf:citekey>
+    <bcf:citekey order="20" intorder="2">GrasselliNguyenHuu2015</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">CostaLimaEtAl2014</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
